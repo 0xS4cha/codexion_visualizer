@@ -105,6 +105,28 @@ cp .env.example .env    # then fill in the values, see Configuration
 | `npm test` | Run the unit test suite (Vitest). |
 | `npm run lint` | Lint the codebase (ESLint). |
 
+### Run with Docker
+
+No Node or Vercel CLI needed. The image serves the production build **and** the API routes on port 3000.
+
+```bash
+cp .env.example .env    # optional: fill it in for the hub, sharing, stats and 42 login
+docker compose up --build
+# → http://localhost:3000
+```
+
+Or without Compose:
+
+```bash
+docker build -t codexion-visualizer .
+docker run --rm -p 3000:3000 --env-file .env codexion-visualizer
+```
+
+Without a `.env`, the visualizer, reference simulation and live mode work; the API-backed features return errors.
+
+> [!NOTE]
+> `VITE_FIREBASE_*` are inlined into the bundle **at build time**. With Compose they're read from `.env` automatically. With plain `docker build`, pass each one as `--build-arg VITE_FIREBASE_API_KEY=...`. The server-side variables are read at runtime. For 42 login, set `FORTY_TWO_REDIRECT_URI=http://localhost:3000/api/callback`.
+
 ## Feeding the visualizer
 
 There are four ways to load a run:

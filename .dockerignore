@@ -1,0 +1,14 @@
+node_modules
+dist
+.git
+.github
+.vercel
+.env*
+!.env.example
+coverage
+scripts
+result.png
+*.log
+Dockerfile
+docker-compose.yml
+.dockerignore
