@@ -24,6 +24,8 @@ export interface RenderOptions {
   hoverRow: number | null;
   issuesByCoder: Map<number, SimulationIssue[]>;
   deadlinesByCoder: Map<number, number[]>;
+  /** Actions switched off in the legend: drawn as faint ghosts so lane structure stays readable. */
+  hiddenActions?: ReadonlySet<string>;
 }
 
 export function totalHeight(rows: number): number {
@@ -80,7 +82,7 @@ export function renderTimeline(ctx: CanvasRenderingContext2D, data: CodexionSimu
   ctx.rect(0, AXIS_H, width, height - AXIS_H);
   ctx.clip();
 
-  ctx.font = "500 11px ui-sans-serif, system-ui, sans-serif";
+  ctx.font = "500 11px 'Geist Variable', ui-sans-serif, system-ui, sans-serif";
   ctx.textBaseline = "middle";
 
   for (let r = firstRow; r <= lastRow; r++) {
@@ -111,14 +113,15 @@ export function renderTimeline(ctx: CanvasRenderingContext2D, data: CodexionSimu
         w = 1;
       }
       lastPx = Math.floor(x0 + w);
-      ctx.fillStyle = getActionColor(seg.action);
+      const hidden = opts.hiddenActions?.has(seg.action) ?? false;
+      ctx.fillStyle = hidden ? "rgba(255,255,255,0.05)" : getActionColor(seg.action);
       if (w > 4) {
         roundRect(ctx, x0, y, w - 1, ROW_H, 4);
         ctx.fill();
       } else {
         ctx.fillRect(x0, y, w, ROW_H);
       }
-      if (w > 74) {
+      if (w > 74 && !hidden) {
         ctx.fillStyle = "rgba(255,255,255,0.92)";
         const label = seg.action;
         const textX = Math.max(x0, plotLeft) + 6;

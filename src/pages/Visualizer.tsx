@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import ShapeGrid from "@/components/ui/Backgrounds/ShapeGrid/ShapeGrid";
+import PageBackground from "@/components/Codexion/PageBackground";
 import CodexionTimeline from "@/components/Codexion/CodexionTimeline";
 import CodexionTable from "@/components/Codexion/CodexionTable";
 import CodexionStats from "@/components/Codexion/CodexionStats";
@@ -16,63 +16,75 @@ import { CodexionSimulationProvider, useCodexionSimulationContext } from "@/cont
 import { useAppSelector, useAppDispatch } from "@/store/hooks";
 import { setCommand, setOutput } from "@/store/features/inputSlice";
 import { setInstantAction, setDongleCooldown } from "@/store/features/settingsSlice";
-import { setActiveTab } from "@/store/features/viewSlice";
+import { setActiveTab, setInputsCollapsed } from "@/store/features/viewSlice";
 import type { VisualizerTab } from "@/store/features/viewSlice";
 import { usePlayback } from "@/hooks/usePlayback";
 import { usePulse } from "@/hooks/usePulse";
 import { decodeShare } from "@/lib/share";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
 
+
+const LEGEND = [
+  { label: "compiling", dot: "bg-blue-400" },
+  { label: "debugging", dot: "bg-violet-400" },
+  { label: "refactoring", dot: "bg-emerald-400" },
+  { label: "burned out", dot: "bg-red-400" },
+];
 
 function EmptyState() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
+    <motion.section
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -15 }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
-      className="flex flex-col items-center justify-center border border-white/10 bg-white/5 backdrop-blur-md rounded-2xl p-12 text-center h-[340px]"
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      className="panel relative overflow-hidden"
+      aria-labelledby="empty-title"
     >
-      <motion.div
-        animate={{
-          scale: [1, 1.05, 1],
-          opacity: [0.5, 0.8, 0.5]
-        }}
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-        className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-5 text-white/40"
-      >
-        <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-      </motion.div>
-      <h3 className="text-lg font-semibold text-white/90 mb-2">No Simulation Data</h3>
-      <p className="text-sm text-white/45 max-w-md mb-6 leading-relaxed">
-        Run a local simulation by clicking the button on the left, or paste your program logs in the text area.
-      </p>
-      <div className="flex flex-wrap justify-center gap-3">
-        <Badge variant="outline" className="flex items-center gap-1.5 px-3 py-1 bg-white/5 border-white/5 text-white/40 text-[10px]">
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-          compilation
-        </Badge>
-        <Badge variant="outline" className="flex items-center gap-1.5 px-3 py-1 bg-white/5 border-white/5 text-white/40 text-[10px]">
-          <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-          debugging
-        </Badge>
-        <Badge variant="outline" className="flex items-center gap-1.5 px-3 py-1 bg-white/5 border-white/5 text-white/40 text-[10px]">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          refactoring
-        </Badge>
+      {/* faux timeline: hints at what the panel will become */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 opacity-[0.5] [mask-image:linear-gradient(to_top,black,transparent)]">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px)] bg-[size:48px_100%]" />
+        {[0, 1, 2].map((row) => (
+          <div key={row} className="absolute left-0 right-0 flex gap-1.5 px-6" style={{ bottom: 14 + row * 26 }}>
+            {[18, 9, 14, 6, 22, 11, 16].map((w, i) => (
+              <span
+                key={i}
+                className={`h-3 rounded-[3px] ${LEGEND[(i + row) % 3].dot} opacity-20`}
+                style={{ width: `${w + ((row * 7 + i * 3) % 6)}%` }}
+              />
+            ))}
+          </div>
+        ))}
       </div>
-    </motion.div>
+
+      <div className="relative flex flex-col gap-5 px-6 pt-10 pb-36 sm:px-10">
+        <span className="eyebrow flex items-center gap-2">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-60 motion-reduce:animate-none" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-signal" />
+          </span>
+          Waiting for a run
+        </span>
+        <h2 id="empty-title" className="max-w-lg text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl">
+          Read your scheduler like an oscilloscope.
+        </h2>
+        <p className="max-w-md text-[15px] leading-relaxed text-muted-foreground">
+          Run a local simulation, paste your program&apos;s output, or connect the live bridge. Every coder becomes a lane, every action a block on the timeline.
+        </p>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 pt-1">
+          {LEGEND.map(({ label, dot }) => (
+            <li key={label} className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+              <span className={`h-2 w-2 rounded-[2px] ${dot}`} />
+              {label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </motion.section>
   );
 }
 
@@ -86,17 +98,17 @@ function PlaybackDriver() {
 
 function AnalysisStatus() {
   const { data, isLoading, error } = useCodexionSimulationContext();
-  if (error) return <span className="text-[11px] text-red-300">Analysis failed: {error.message}</span>;
-  if (isLoading) return <span className="text-[11px] text-white/40 animate-pulse">Analyzing…</span>;
+  if (error) return <span className="text-xs text-red-300">Analysis failed: {error.message}</span>;
+  if (isLoading) return <span className="font-mono text-xs text-subtle-foreground animate-pulse">Analyzing…</span>;
   if (!data) return null;
   const errors = data.issues.filter((i) => i.type === 'error').length;
   return (
-    <span className="flex items-center gap-2 text-[11px]">
-      <span className={errors ? 'text-red-300' : 'text-emerald-300/80'}>
+    <span className="flex flex-wrap items-center gap-2 text-xs">
+      <span className={`font-mono ${errors ? 'text-red-300' : 'text-emerald-300/90'}`}>
         {errors ? `${errors} error${errors > 1 ? 's' : ''} found` : 'No errors found'}
       </span>
-      <span className="text-white/20">·</span>
-      <Link to="/hub" className="group flex items-center gap-1 text-white/50 hover:text-white transition-colors">
+      <span className="text-subtle-foreground/50" aria-hidden>·</span>
+      <Link to="/hub" className="group flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors">
         {errors ? 'See how others hit this in the Hub' : 'Stress-test it with community edge cases'}
         <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
       </Link>
@@ -134,37 +146,43 @@ export default function Visualizer() {
   const activeTab = useAppSelector((state) => state.view.activeTab);
   const hasOutput = useAppSelector((state) => state.user_input.output.some(line => line.trim() !== ''));
   const pulse = usePulse();
+  const command = useAppSelector((state) => state.user_input.command);
+  const collapsedPref = useAppSelector((state) => state.view.inputsCollapsed);
+  const collapsed = collapsedPref && hasOutput;
+
+  useEffect(() => {
+    // "[" folds/unfolds the input column, like a sidebar toggle in an editor.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "[" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (!hasOutput) return;
+      e.preventDefault();
+      dispatch(setInputsCollapsed(!collapsedPref));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [dispatch, collapsedPref, hasOutput]);
 
   return (
     <CodexionSimulationProvider>
       <PlaybackDriver />
-      <div className="fixed inset-0 -z-10 bg-[#0a0a0d]">
-        <ShapeGrid
-          speed={0.5}
-          squareSize={40}
-          direction="diagonal"
-          borderColor="#2F293A"
-          hoverFillColor="#222"
-          shape="square"
-          hoverTrailAmount={0}
-        />
-      </div>
-      <div className="fixed inset-0 -z-10 bg-radial-[circle_at_center,transparent_0%,#0a0a0d_95%] pointer-events-none" />
+      <PageBackground />
 
       <Header />
 
-      <main className="min-h-screen pt-24 pb-24 px-4 sm:px-6 max-w-7xl mx-auto">
+      <main className="min-h-screen pt-20 pb-20 px-4 sm:px-6 max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-6 items-start"
+          className={`grid grid-cols-1 gap-5 items-start ${collapsed ? "" : "lg:grid-cols-[380px_minmax(0,1fr)]"}`}
         >
           <motion.div
             initial={{ opacity: 0, x: -15 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.4, delay: 0.1 }}
-            className="space-y-6"
+            className={`space-y-4 ${collapsed ? "lg:hidden" : ""}`}
           >
             <CodexionCommand />
             <CodexionOutput />
@@ -175,7 +193,7 @@ export default function Visualizer() {
             initial={{ opacity: 0, x: 15 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.4, delay: 0.2 }}
-            className="space-y-6"
+            className="min-w-0 space-y-6"
           >
             <AnimatePresence mode="wait">
               {hasOutput ? (
@@ -186,23 +204,48 @@ export default function Visualizer() {
                   exit={{ opacity: 0 }}
                   className="space-y-6"
                 >
-                  <Tabs value={activeTab} onValueChange={(val) => dispatch(setActiveTab(val as VisualizerTab))} className="w-full">
-                    <TabsList className="w-full flex bg-[#121215]/80 border border-white/10 p-1 rounded-xl backdrop-blur-md">
-                      <TabsTrigger value="timeline" className="flex-1 py-2 text-xs font-semibold rounded-lg transition duration-200 cursor-pointer">
-                        Timeline & Stats
+                  <div className="flex items-stretch gap-2">
+                  <button
+                    type="button"
+                    onClick={() => dispatch(setInputsCollapsed(!collapsed))}
+                    aria-pressed={collapsed}
+                    aria-label={collapsed ? "Show the input panels" : "Hide the input panels"}
+                    title={collapsed ? "Show inputs  [" : "Hide inputs  ["}
+                    className="hidden lg:inline-flex panel h-11 w-11 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:text-foreground hover:border-white/20"
+                  >
+                    {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+                  </button>
+                  <Tabs value={activeTab} onValueChange={(val) => dispatch(setActiveTab(val as VisualizerTab))} className="min-w-0 flex-1">
+                    <TabsList className="w-full flex justify-start h-11! overflow-x-auto bg-card border border-border p-1 rounded-[10px] backdrop-blur-sm [scrollbar-width:none]">
+                      <TabsTrigger value="timeline" className="flex-1 shrink-0 min-w-max px-3 rounded-md text-[13px] font-medium transition-colors duration-150 data-active:!bg-white/[0.07] data-active:!border-border">
+                        <span className="sm:hidden">Timeline</span>
+                        <span className="hidden sm:inline">Timeline & Stats</span>
                       </TabsTrigger>
-                      <TabsTrigger value="table" className="flex-1 py-2 text-xs font-semibold rounded-lg transition duration-200 cursor-pointer">
-                        Circle Table
+                      <TabsTrigger value="table" className="flex-1 shrink-0 min-w-max px-3 rounded-md text-[13px] font-medium transition-colors duration-150 data-active:!bg-white/[0.07] data-active:!border-border">
+                        <span className="sm:hidden">Table</span>
+                        <span className="hidden sm:inline">Circle Table</span>
                       </TabsTrigger>
-                      <TabsTrigger value="analysis" className="flex-1 py-2 text-xs font-semibold rounded-lg transition duration-200 cursor-pointer">
-                        Analysis & Metrics
+                      <TabsTrigger value="analysis" className="flex-1 shrink-0 min-w-max px-3 rounded-md text-[13px] font-medium transition-colors duration-150 data-active:!bg-white/[0.07] data-active:!border-border">
+                        <span className="sm:hidden">Analysis</span>
+                        <span className="hidden sm:inline">Analysis & Metrics</span>
                       </TabsTrigger>
-                      <TabsTrigger value="compare" className="flex-1 py-2 text-xs font-semibold rounded-lg transition duration-200 cursor-pointer">
+                      <TabsTrigger value="compare" className="flex-1 shrink-0 min-w-max px-3 rounded-md text-[13px] font-medium transition-colors duration-150 data-active:!bg-white/[0.07] data-active:!border-border">
                         Compare
                       </TabsTrigger>
                     </TabsList>
                   </Tabs>
-                  <div className="-mt-3 flex justify-end px-1">
+                  </div>
+                  <div className="-mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1">
+                    {collapsed && command.trim() ? (
+                      <button
+                        type="button"
+                        onClick={() => dispatch(setInputsCollapsed(false))}
+                        className="hidden lg:block max-w-[50%] truncate font-mono text-xs text-subtle-foreground hover:text-foreground transition-colors"
+                        title="Edit the command"
+                      >
+                        {command.trim()}
+                      </button>
+                    ) : <span />}
                     <AnalysisStatus />
                   </div>
 

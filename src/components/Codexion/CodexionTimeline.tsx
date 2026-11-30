@@ -6,7 +6,7 @@ import type { CodexionSimulationData } from "@/core/simulationClient";
 import type { SimulationIssue } from "@/core/validateCodexionLog";
 import { useCodexionSimulation } from "@/hooks/useCodexionSimulation";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { setCursor, setPlaying } from "@/store/features/viewSlice";
+import { setCursor, setPlaying, toggleAction, soloAction, showAllActions } from "@/store/features/viewSlice";
 import PlaybackControls from "@/components/Codexion/PlaybackControls";
 import {
   DropdownMenu,
@@ -107,6 +107,8 @@ export default function CodexionTimeline({ data: dataProp, title, exportName = "
   }, [data]);
 
   const cursorVisual = data ? data.realToVisual(cursor) : null;
+  const hiddenList = useAppSelector((state) => state.view.hiddenActions);
+  const hiddenActions = useMemo(() => new Set(hiddenList), [hiddenList]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -129,8 +131,9 @@ export default function CodexionTimeline({ data: dataProp, title, exportName = "
       hoverRow: hover ? data.coderIds.indexOf(hover.coderId) : null,
       issuesByCoder,
       deadlinesByCoder,
+      hiddenActions,
     });
-  }, [data, width, viewportH, scrollTop, view, cursorVisual, cursor, hover, issuesByCoder, deadlinesByCoder]);
+  }, [data, width, viewportH, scrollTop, view, cursorVisual, cursor, hover, issuesByCoder, deadlinesByCoder, hiddenActions]);
 
   useEffect(() => {
     if (!playing || cursorVisual === null) return;
@@ -280,6 +283,7 @@ export default function CodexionTimeline({ data: dataProp, title, exportName = "
       hoverRow: null,
       issuesByCoder,
       deadlinesByCoder,
+      hiddenActions,
     });
     canvas.toBlob((blob) => {
       if (blob) downloadBlob(blob, `${exportName}-timeline.png`, "image/png");
@@ -297,7 +301,7 @@ export default function CodexionTimeline({ data: dataProp, title, exportName = "
     : undefined;
 
   return (
-    <div className="flex flex-col rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-4">
+    <div className="flex flex-col panel p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {title && <span className="mr-2 text-xs font-semibold uppercase tracking-widest text-white/60">{title}</span>}
@@ -308,7 +312,7 @@ export default function CodexionTimeline({ data: dataProp, title, exportName = "
                 Export
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="border-white/10 bg-[#121215] text-white/80">
+            <DropdownMenuContent className="">
               <DropdownMenuItem onClick={exportPng}>Timeline (PNG)</DropdownMenuItem>
               <DropdownMenuItem onClick={() => downloadBlob(segmentsToCsv(data), `${exportName}-segments.csv`, "text/csv")}>
                 Segments (CSV)
@@ -352,7 +356,7 @@ export default function CodexionTimeline({ data: dataProp, title, exportName = "
         </div>
         {hover && (
           <div
-            className="pointer-events-none absolute z-30 rounded-md border border-white/10 bg-[#18181b]/95 px-2.5 py-1.5 text-xs text-white/85 shadow-xl"
+            className="pointer-events-none absolute z-30 rounded-md border border-white/10 bg-popover/95 px-2.5 py-1.5 text-xs text-white/85 shadow-xl"
             style={{
               left: Math.min(hover.x + 12, width - 230),
               top: Math.max(0, hover.y - 8) + scrollTop,
@@ -369,7 +373,7 @@ export default function CodexionTimeline({ data: dataProp, title, exportName = "
                 {hover.segment.realStart} → {hover.segment.realEnd} ms ({hover.segment.realEnd - hover.segment.realStart} ms) · line {hover.segment.line}
               </div>
             )}
-            <div className="text-white/50">at {Math.round(hover.real)} ms</div>
+            <div className="text-muted-foreground">at {Math.round(hover.real)} ms</div>
             {hoverDeadline !== undefined && (
               <div className="text-red-300/80">next burnout deadline: {hoverDeadline} ms ({Math.round(hoverDeadline - hover.real)} ms left)</div>
             )}
@@ -382,24 +386,48 @@ export default function CodexionTimeline({ data: dataProp, title, exportName = "
         )}
       </div>
 
-      <div className="mt-2 text-[10px] text-white/30">
+      <div className="mt-2 text-[11px] text-subtle-foreground">
         Click to move the cursor · drag to pan · Ctrl/⌘ + wheel to zoom · Shift + wheel to scroll horizontally
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-4 border-t border-white/10 pt-3">
-        {Object.entries(ACTION_COLORS).map(([action, color]) => (
-          <div key={action} className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded-sm shadow-sm" style={{ backgroundColor: color }} />
-            <span className="text-xs text-white/70">{action}</span>
-          </div>
-        ))}
-        <div className="flex items-center gap-2">
+      <div className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-1.5 border-t border-border pt-3" role="group" aria-label="Filter actions">
+        {Object.entries(ACTION_COLORS).map(([action, color]) => {
+          const off = hiddenActions.has(action);
+          return (
+            <button
+              key={action}
+              type="button"
+              aria-pressed={!off}
+              onClick={() => dispatch(toggleAction(action))}
+              onDoubleClick={() => dispatch(soloAction({ action, all: Object.keys(ACTION_COLORS) }))}
+              title="Click to hide or show · double-click to isolate"
+              className={`flex items-center gap-2 rounded-md px-2 py-1 text-xs transition-colors hover:bg-white/[0.05] ${off ? "text-subtle-foreground/60 line-through decoration-white/20" : "text-muted-foreground hover:text-foreground"}`}
+            >
+              <span
+                className={`h-3 w-3 rounded-sm transition-opacity ${off ? "opacity-25" : ""}`}
+                style={{ backgroundColor: color }}
+              />
+              {action}
+            </button>
+          );
+        })}
+        {hiddenActions.size > 0 && (
+          <button
+            type="button"
+            onClick={() => dispatch(showAllActions())}
+            className="rounded-md px-2 py-1 text-xs font-medium text-foreground hover:bg-white/[0.05]"
+          >
+            Show all
+          </button>
+        )}
+        <span aria-hidden className="mx-2 h-4 w-px bg-border" />
+        <div className="flex items-center gap-2 px-2">
           <div className="h-3 w-0.5 bg-red-400" />
-          <span className="text-xs text-white/70">burnout deadline</span>
+          <span className="text-xs text-muted-foreground">burnout deadline</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 px-2">
           <div className="h-0 w-0 border-x-[5px] border-t-[7px] border-x-transparent border-t-red-500" />
-          <span className="text-xs text-white/70">issue</span>
+          <span className="text-xs text-muted-foreground">issue</span>
         </div>
       </div>
     </div>
