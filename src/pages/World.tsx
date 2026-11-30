@@ -159,7 +159,7 @@ export default function World() {
     return features.length ? { type: "FeatureCollection" as const, features } : null;
   }, [world, viewerCountry]);
 
-  const viewerCasingPaint = useMemo(() => ({ "line-color": "#0a0a0d", "line-width": 4 }), []);
+  const viewerCasingPaint = useMemo(() => ({ "line-color": "#09090b", "line-width": 4 }), []);
   const viewerLinePaint = useMemo(
     () => ({ "line-color": "#ffffff", "line-width": 1.5, "line-dasharray": [2, 1.5] }),
     []
@@ -233,7 +233,7 @@ export default function World() {
     try {
       const { default: html2canvas } = await import("html2canvas-pro");
       const canvas = await html2canvas(pageRef.current, {
-        backgroundColor: "#0a0a0d",
+        backgroundColor: "#09090b",
         scale: Math.min(2, window.devicePixelRatio || 1),
         useCORS: true,
       });
@@ -259,7 +259,7 @@ export default function World() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
-        className="relative w-full min-h-screen bg-[#0a0a0d] overflow-x-hidden pb-16"
+        className="relative w-full min-h-screen bg-background overflow-x-hidden pb-16"
       >
         <div className="relative w-full h-[75vh] min-h-[600px] border-b border-white/5">
           <div className="absolute inset-0 w-full h-full">
@@ -322,7 +322,7 @@ export default function World() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 5, scale: 0.95 }}
                       transition={{ duration: 0.2 }}
-                      className="bg-[#121215]/80 backdrop-blur-2xl border border-white/20 rounded-xl p-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.5)] min-w-[180px]"
+                      className="bg-card backdrop-blur-2xl border border-white/20 rounded-xl p-3.5 shadow-2xl shadow-black/40 min-w-[180px]"
                     >
                       <p className="text-sm font-bold text-white mb-2.5">
                         <span aria-hidden className="mr-1.5">{countryFlag(hover.code)}</span>
@@ -348,8 +348,8 @@ export default function World() {
                           </span>
                         </div>
                       </div>
-                      {hover.code === viewerCountry && <p className="mt-2.5 text-[10px] font-medium text-white/60">You are here</p>}
-                      <p className="mt-2 text-[10px] text-white/40">Click for details</p>
+                      {hover.code === viewerCountry && <p className="mt-2.5 text-[11px] font-medium text-white/60">You are here</p>}
+                      <p className="mt-2 text-[11px] text-subtle-foreground">Click for details</p>
                     </motion.div>
                   </AnimatePresence>
                 </MapPopup>
@@ -358,20 +358,21 @@ export default function World() {
           </div>
 
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-linear-to-b from-transparent to-[#0a0a0d]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-linear-to-b from-transparent to-background"
             aria-hidden
           />
 
           <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-linear-to-b from-[#0a0a0d] via-[#0a0a0d]/60 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-linear-to-b from-background via-background/60 to-transparent"
             aria-hidden
           />
 
           <div className="pointer-events-none absolute inset-x-0 top-0 z-30 px-4 sm:px-6 pt-20 flex flex-wrap items-start justify-between gap-3">
             <div className="pointer-events-auto">
               <BackButton />
-              <h1 className="mt-2 px-4 text-xl sm:text-2xl font-bold text-white tracking-tight">Global Simulation Reach</h1>
-              <p className="px-4 text-xs text-white/40">Where Codexion Visualizer is used around the world</p>
+              <p className="eyebrow mt-4 px-3">World</p>
+              <h1 className="mt-1.5 px-3 text-3xl font-semibold text-foreground tracking-tight">Global simulation reach</h1>
+              <p className="mt-1.5 px-3 text-sm text-muted-foreground">Where Codexion Visualizer is used around the world</p>
             </div>
             <div className="pointer-events-auto flex flex-wrap items-center gap-2" data-html2canvas-ignore>
               <ToggleGroup
@@ -380,7 +381,7 @@ export default function World() {
                 onValueChange={(value) => value && updateParams({ range: value === "all" ? null : value })}
                 aria-label="Time range"
                 spacing={0}
-                className="border border-white/10 bg-[#121215]/80 backdrop-blur-xl"
+                className="border border-white/10 bg-card backdrop-blur-xl"
               >
                 {RANGE_OPTIONS.map((o) => (
                   <ToggleGroupItem key={o.value} value={o.value} aria-label={o.long}>
@@ -394,7 +395,7 @@ export default function World() {
                 onValueChange={(value) => value && updateParams({ metric: value === "visitors" ? null : value })}
                 aria-label="Map metric"
                 spacing={0}
-                className="border border-white/10 bg-[#121215]/80 backdrop-blur-xl"
+                className="border border-white/10 bg-card backdrop-blur-xl"
               >
                 <ToggleGroupItem value="visitors">Visits</ToggleGroupItem>
                 <ToggleGroupItem value="runs">Runs</ToggleGroupItem>
@@ -404,7 +405,7 @@ export default function World() {
                 size="icon"
                 onClick={copyLink}
                 aria-label="Copy link to this view"
-                className="rounded-full border-white/10 bg-[#121215]/80 backdrop-blur-xl text-white/70 hover:bg-white/10 hover:text-white cursor-pointer"
+                className="rounded-full border-white/10 bg-card backdrop-blur-xl text-white/70 hover:bg-white/10 hover:text-white cursor-pointer"
               >
                 <Link2 className="w-4 h-4" />
               </Button>
@@ -414,7 +415,7 @@ export default function World() {
                 onClick={exportPng}
                 disabled={exporting}
                 aria-label="Download a PNG snapshot"
-                className="rounded-full border-white/10 bg-[#121215]/80 backdrop-blur-xl text-white/70 hover:bg-white/10 hover:text-white cursor-pointer"
+                className="rounded-full border-white/10 bg-card backdrop-blur-xl text-white/70 hover:bg-white/10 hover:text-white cursor-pointer"
               >
                 {exporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
               </Button>
@@ -431,10 +432,10 @@ export default function World() {
 
           <div className="pointer-events-none absolute bottom-8 left-4 sm:left-6 z-20">
             {worldError ? (
-              <p className="pointer-events-auto rounded-xl border border-white/10 bg-[#121215]/80 px-3 py-2 text-xs text-white/60">
+              <p className="pointer-events-auto rounded-xl border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
                 The world map could not be loaded.
               </p>
-            ) : (
+            ) : error && !stats ? null : (
               <MapLegend
                 title={legendTitle}
                 items={legendItems(stops)}
@@ -444,24 +445,38 @@ export default function World() {
               />
             )}
           </div>
-        </div>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-12 z-10 space-y-6">
-          {error && (
-            <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-400/20 bg-red-500/5 px-4 py-3 text-sm text-red-200">
-              <span className="flex items-center gap-2">
-                <AlertCircle className="w-4 h-4" />
-                Could not load statistics: {error}
-              </span>
-              <Button variant="ghost" size="sm" onClick={retry} className="text-red-100 hover:bg-red-500/10 cursor-pointer">
-                <RotateCw className="w-3.5 h-3.5 mr-1.5" />
-                Retry
-              </Button>
+          {error && stats && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-8 z-30 flex justify-center px-4">
+              <div role="alert" className="panel pointer-events-auto flex items-center gap-3 py-2 pl-4 pr-2 text-sm shadow-2xl shadow-black/60">
+                <AlertCircle className="h-4 w-4 shrink-0 text-red-300" />
+                <span className="text-muted-foreground">Couldn&apos;t refresh the statistics. Showing the last data loaded.</span>
+                <Button variant="ghost" size="sm" onClick={retry} className="h-8 rounded-md text-foreground hover:bg-white/[0.06]">
+                  <RotateCw className="w-3.5 h-3.5 mr-1.5" />
+                  Retry
+                </Button>
+              </div>
             </div>
           )}
+          {error && !stats && (
+            <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-4">
+              <div role="alert" className="panel pointer-events-auto w-full max-w-sm px-6 py-6 text-center shadow-2xl shadow-black/60">
+                <AlertCircle className="mx-auto h-5 w-5 text-red-300" />
+                <p className="mt-3 text-[15px] font-semibold tracking-tight text-foreground">Statistics are unavailable</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">The map can&apos;t be colored until the stats load.</p>
+                <p className="mt-3 break-words font-mono text-[11px] text-subtle-foreground">{error}</p>
+                <Button onClick={retry} className="mt-5 h-9 rounded-md bg-white px-4 text-[13px] font-semibold text-black hover:bg-white/85">
+                  <RotateCw className="w-3.5 h-3.5 mr-1.5" />
+                  Retry
+                </Button>
+              </div>
+            </div>
+          )}
+        </div>
 
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-12 z-10 space-y-6">
           {empty && (
-            <p className="text-center text-white/40 font-medium py-12">No visits recorded yet.</p>
+            <p className="text-center text-subtle-foreground font-medium py-12">No visits recorded yet.</p>
           )}
 
           {loading && !stats && !error && <StatsSkeleton />}
@@ -469,7 +484,7 @@ export default function World() {
           {stats && (
             <div className={`space-y-6 transition-opacity duration-300 ${loading ? "opacity-50" : "opacity-100"}`} aria-busy={loading}>
               {stats.breakdownScope === "all" && range !== "all" && (
-                <p className="text-[11px] text-white/40">
+                <p className="text-[11px] text-subtle-foreground">
                   Detailed breakdowns for this period are not available yet, so countries, pages, referrers, browsers, devices and cities show all-time data.
                 </p>
               )}
