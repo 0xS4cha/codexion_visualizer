@@ -29,7 +29,7 @@ export default function CodexionTable() {
 
     try {
       const canvas = await html2canvas(tableRef.current, {
-        backgroundColor: '#121212',
+        backgroundColor: '#111113',
         scale: 1,
         useCORS: true,
       });
@@ -57,7 +57,7 @@ export default function CodexionTable() {
   const currentTime = realToVisual(cursor);
 
   return (
-    <div className="flex flex-col rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-4">
+    <div className="flex flex-col panel p-4">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-4">
           <button
@@ -151,14 +151,14 @@ export default function CodexionTable() {
                     style={{
                       backgroundColor:
                         ACTION_COLORS[status] ??
-                        ACTION_COLORS["unknow action"],
+                        ACTION_COLORS["unknown action"],
                     }}
                   >
                     {id}
                   </div>
                 </div>
                 {bubble === 64 && (
-                  <span className="mt-2 text-[10px] text-white/70 text-center w-24">
+                  <span className="mt-2 text-[11px] text-white/70 text-center w-24">
                     {status}
                   </span>
                 )}
@@ -209,7 +209,7 @@ export default function CodexionTable() {
                   </svg>
                 </div>
                 {dSeg?.ownerId && dongleSize === 32 && (
-                  <span className="absolute -bottom-4 text-[8px] text-white/50 font-mono">
+                  <span className="absolute -bottom-4 text-[8px] text-muted-foreground font-mono">
                     C{dSeg.ownerId}
                   </span>
                 )}

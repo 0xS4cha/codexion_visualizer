@@ -34,12 +34,12 @@ export const ACTION_COLORS: Record<string, string> = {
     "is debugging": "rgba(167, 139, 250, 0.9)",
     "is refactoring": "rgba(52, 211, 153, 0.9)",
     "burned out": "rgba(248, 113, 113, 0.9)",
-    "unknow action": "rgba(156, 163, 175, 0.5)",
+    "unknown action": "rgba(156, 163, 175, 0.5)",
     "cooldown": "rgba(107, 114, 128, 0.5)"
 };
 
 export function getActionName(action: string): string {
-    return ACTION_COLORS[action] != undefined ? action : 'unknow action'
+    return ACTION_COLORS[action] != undefined ? action : 'unknown action'
 }
 
 export function getActionColor(action: string): string {
