@@ -15,7 +15,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
       - uses: actions/checkout@v4
@@ -38,6 +38,7 @@ jobs:
         working-directory: ./scripts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERS_SEARCH_TOKEN: ${{ secrets.USERS_SEARCH_TOKEN }}
         run: uv run scrapper.py
 
       - name: Commit whatever changed
