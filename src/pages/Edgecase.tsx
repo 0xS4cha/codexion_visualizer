@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronLeft, ChevronRight, FlaskConical, LayoutDashboard, MessageSquare, Plus, Search, ThumbsUp, UserRound, UsersRound, X } from "lucide-react";
 import { DashboardUser } from "@/types/user";
-import ShapeGrid from "@/components/ui/Backgrounds/ShapeGrid/ShapeGrid";
+import PageBackground from "@/components/Codexion/PageBackground";
 import Header from "@/components/Codexion/Header";
 import { signInWithCustomToken } from "firebase/auth";
 import { useAppSelector, useAppDispatch } from "@/store/hooks";
@@ -36,14 +36,14 @@ const SORT_LABELS: Record<SortMode, string> = {
 };
 
 const cardClass =
-  "gap-2 bg-[#121215]/80 backdrop-blur-md border-white/10 shadow-xl rounded-2xl hover:border-white/20 transition-colors duration-500";
-const sectionLabelClass = "text-[10px] tracking-wider uppercase font-medium text-white/40";
+  "gap-2 bg-card backdrop-blur-sm border-border shadow-none rounded-[10px] hover:border-white/15 transition-colors duration-200";
+const sectionLabelClass = "eyebrow";
 const fieldClass =
-  "h-10 rounded-lg bg-black/30 border-white/10 text-sm text-white/90 placeholder:text-white/30 focus-visible:border-white/30 focus-visible:ring-1 focus-visible:ring-white/20";
+  "h-10 rounded-md bg-black/25 border-input text-sm text-foreground placeholder:text-subtle-foreground focus-visible:border-white/30 focus-visible:ring-2 focus-visible:ring-white/10";
 const secondaryButtonClass =
-  "rounded-xl border border-white/10 bg-white/5 text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white transition active:scale-95 cursor-pointer";
+  "rounded-md border border-border bg-white/[0.03] text-[13px] font-medium text-muted-foreground hover:border-white/20 hover:bg-white/[0.06] hover:text-foreground transition active:scale-[0.98]";
 const primaryButtonClass =
-  "rounded-xl bg-white text-black hover:bg-white/90 text-xs font-semibold tracking-wide transition active:scale-95 cursor-pointer";
+  "rounded-md bg-white text-black hover:bg-white/85 text-[13px] font-semibold transition active:scale-[0.98]";
 
 export default function Edgecase() {
   const [user, setUser] = useState<DashboardUser | null>(null);
@@ -249,8 +249,8 @@ export default function Edgecase() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#0a0a0d] flex items-center justify-center">
-        <div className="text-white/40 text-sm tracking-wide animate-pulse">Loading…</div>
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="font-mono text-xs uppercase tracking-[0.14em] text-subtle-foreground animate-pulse">Loading…</div>
       </div>
     );
   }
@@ -259,18 +259,7 @@ export default function Edgecase() {
 
   return (
     <>
-      <div className="fixed inset-0 -z-10 bg-[#0a0a0d]">
-        <ShapeGrid
-          speed={0.5}
-          squareSize={40}
-          direction="diagonal"
-          borderColor="#2F293A"
-          hoverFillColor="#222"
-          shape="square"
-          hoverTrailAmount={0}
-        />
-      </div>
-      <div className="fixed inset-0 -z-10 bg-radial-[circle_at_center,transparent_0%,#0a0a0d_95%] pointer-events-none" />
+      <PageBackground />
 
       <Header />
 
@@ -284,8 +273,9 @@ export default function Edgecase() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <BackButton />
-              <h1 className="mt-2 px-4 text-xl sm:text-2xl font-bold text-white tracking-tight">Edge Case Hub</h1>
-              <p className="px-4 text-xs text-white/40">Tricky Codexion scenarios shared by the community</p>
+              <p className="eyebrow mt-4 px-3">Community</p>
+              <h1 className="mt-1.5 px-3 text-3xl font-semibold tracking-tight text-foreground">Edge Case Hub</h1>
+              <p className="mt-1.5 px-3 text-sm text-muted-foreground">Tricky Codexion scenarios shared by the community</p>
             </div>
             <Button onClick={openShareModal} className={`${primaryButtonClass} h-10 px-4`}>
               <Plus className="w-4 h-4" />
@@ -296,7 +286,7 @@ export default function Edgecase() {
           {isLoadingList && edgecases.length === 0 ? (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {Array.from({ length: 4 }, (_, i) => (
-                <Skeleton key={i} className="h-[86px] rounded-2xl bg-white/5" />
+                <Skeleton key={i} className="h-[86px] rounded-xl bg-white/5" />
               ))}
             </div>
           ) : (
@@ -323,7 +313,7 @@ export default function Edgecase() {
                       <button
                         type="button"
                         onClick={clearFilters}
-                        className="flex items-center gap-1 text-[11px] font-medium text-white/50 hover:text-white transition-colors cursor-pointer"
+                        className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-white transition-colors cursor-pointer"
                       >
                         <X className="w-3 h-3" />
                         Clear
@@ -335,7 +325,7 @@ export default function Edgecase() {
                   <div className="space-y-2">
                     <p className={sectionLabelClass}>Search</p>
                     <div className="relative">
-                      <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/30" />
+                      <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-subtle-foreground" />
                       <Input
                         value={searchQuery}
                         onChange={handleSearchChange}
@@ -401,10 +391,10 @@ export default function Edgecase() {
                         className="flex items-center justify-between rounded-lg px-3 py-2.5 text-xs bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
                       >
                         <span className="flex items-center gap-2 text-white/80 font-medium">
-                          <Icon className="w-3.5 h-3.5 text-white/50" />
+                          <Icon className="w-3.5 h-3.5 text-muted-foreground" />
                           {label}
                         </span>
-                        <ChevronRight className="w-3.5 h-3.5 text-white/40" />
+                        <ChevronRight className="w-3.5 h-3.5 text-subtle-foreground" />
                       </Link>
                     </motion.div>
                   ))}
@@ -423,7 +413,7 @@ export default function Edgecase() {
                   {isLoadingList ? "Loading edge cases…" : `${filterededgecases.length} edge case${filterededgecases.length === 1 ? "" : "s"}`}
                 </p>
                 {totalPages > 1 && (
-                  <p className="text-[11px] text-white/40 tabular-nums">
+                  <p className="font-mono text-xs text-subtle-foreground tabular-nums">
                     Page {currentPage} of {totalPages}
                   </p>
                 )}
@@ -432,7 +422,7 @@ export default function Edgecase() {
               {isLoadingList ? (
                 <div className="grid gap-4" aria-busy="true">
                   {Array.from({ length: itemsPerPage }, (_, i) => (
-                    <Skeleton key={i} className="h-[150px] rounded-2xl bg-white/5" />
+                    <Skeleton key={i} className="h-[150px] rounded-xl bg-white/5" />
                   ))}
                 </div>
               ) : filterededgecases.length === 0 ? (
@@ -508,7 +498,7 @@ export default function Edgecase() {
                         <ChevronLeft className="w-3.5 h-3.5" />
                         Previous
                       </Button>
-                      <span className="text-xs text-white/50 tabular-nums min-w-[60px] text-center">
+                      <span className="text-xs text-muted-foreground tabular-nums min-w-[60px] text-center">
                         {currentPage} / {totalPages}
                       </span>
                       <Button
@@ -532,10 +522,10 @@ export default function Edgecase() {
       <Footer />
 
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="sm:max-w-2xl rounded-2xl bg-[#121215]/95 backdrop-blur-xl border border-white/10 text-white/90 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+        <DialogContent className="sm:max-w-2xl rounded-xl bg-popover border border-border text-foreground shadow-2xl shadow-black/50">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold text-white tracking-tight">Share your edge case</DialogTitle>
-            <DialogDescription className="text-xs text-white/40">
+            <DialogTitle className="text-lg font-semibold text-foreground tracking-tight">Share your edge case</DialogTitle>
+            <DialogDescription className="text-sm text-muted-foreground">
               Publish an edge case scenario for others to simulate and analyze.
             </DialogDescription>
           </DialogHeader>
@@ -563,7 +553,7 @@ export default function Edgecase() {
             </label>
             <div className="flex flex-col gap-1.5">
               <span className={sectionLabelClass}>
-                Tags <span className="text-white/30">({selectedTags.length}/{MAX_TAGS})</span>
+                Tags <span className="text-subtle-foreground">({selectedTags.length}/{MAX_TAGS})</span>
               </span>
               <div className="flex flex-wrap gap-2">
                 {AVAILABLE_TAGS.map((tag) => (
@@ -638,17 +628,17 @@ function EmptyState({ hasFilters, onClear, onShare }: EmptyStateProps) {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className="flex flex-col items-center justify-center border border-white/10 bg-white/5 backdrop-blur-md rounded-2xl p-12 text-center h-[340px]"
+      className="flex flex-col items-center justify-center border border-white/10 bg-white/5 backdrop-blur-md rounded-xl p-12 text-center h-[340px]"
     >
       <motion.div
         animate={{ scale: [1, 1.05, 1], opacity: [0.5, 0.8, 0.5] }}
         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-        className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-5 text-white/40"
+        className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-5 text-subtle-foreground"
       >
         <FlaskConical className="w-7 h-7" strokeWidth={1.5} />
       </motion.div>
       <h3 className="text-lg font-semibold text-white/90 mb-2">No edge cases found</h3>
-      <p className="text-sm text-white/45 max-w-md mb-6 leading-relaxed">
+      <p className="text-sm text-muted-foreground max-w-md mb-6 leading-relaxed">
         {hasFilters
           ? "Nothing matches your search or tags. Try loosening your filters."
           : "Nobody has shared an edge case yet. Be the first one!"}

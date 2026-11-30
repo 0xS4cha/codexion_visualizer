@@ -1,45 +1,34 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
+const LINKS = [
+    { to: "/privacy", label: "Privacy" },
+    { to: "/terms", label: "Terms" },
+];
 
 export default function Footer() {
-    const navigate = useNavigate();
     return (
-        <footer className=" bottom-0 left-0 right-0 z-40 bg-zinc-950/90 border-t border-zinc-800 backdrop-blur-sm">
-            <div className="mx-auto max-w-7xl flex items-center justify-between px-6 h-12">
-                <div className="flex items-center gap-4 text-xs font-mono text-zinc-500">
-                    <span className="font-semibold text-zinc-300">CODEXION</span>
-                    <span className="text-zinc-700">|</span>
-                    <span>42 COMMON CORE</span>
+        <footer className="border-t border-border bg-background/80 backdrop-blur-sm">
+            <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 sm:px-6 py-4">
+                <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle-foreground">
+                    <span className="text-muted-foreground">Codexion</span>
+                    <span aria-hidden className="h-3 w-px bg-border" />
+                    <span>42 Common Core</span>
                 </div>
-                <span className="text-white/20 px-4">—</span>
-                <div className="flex items-center gap-4 text-xs">
-                    <a
-                        onClick={() => navigate("/privacy")}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="cursor-pointer flex items-center gap-1.5 text-white/50 hover:text-white transition font-medium"
-                    >
-                        <span>PRIVACY</span>
-                    </a>
-                    <span className="text-white/20">—</span>
-                    <a
-                        onClick={() => navigate("/terms")}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="cursor-pointer flex items-center gap-1.5 text-white/50 hover:text-white transition font-medium"
-                    >
-                        <span>TERMS</span>
-                    </a>
-                    <span className="text-white/20">—</span>
+                <nav className="flex items-center gap-5 text-[13px]" aria-label="Footer">
+                    {LINKS.map(({ to, label }) => (
+                        <Link key={to} to={to} className="text-muted-foreground hover:text-foreground transition-colors">
+                            {label}
+                        </Link>
+                    ))}
                     <a
                         href="https://github.com/0xS4cha/codexion_visualizer"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 text-white/50 hover:text-white transition font-medium"
+                        className="text-muted-foreground hover:text-foreground transition-colors"
                     >
-                        <span>GITHUB</span>
+                        GitHub ↗
                     </a>
-                </div>
+                </nav>
             </div>
         </footer>
     )

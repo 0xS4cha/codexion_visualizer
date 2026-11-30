@@ -36,7 +36,7 @@ export default function SharedRun() {
   }, [id, dispatch, navigate]);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0d] flex flex-col items-center justify-center gap-4 text-white/60 text-sm">
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 text-white/60 text-sm">
       {failed ? (
         <>
           <p>This shared run does not exist or has expired.</p>

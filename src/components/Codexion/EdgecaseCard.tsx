@@ -74,7 +74,7 @@ export function EdgecaseCard({
 
   return (
     <div
-      className="flex gap-4 rounded-2xl border border-white/10 bg-[#121215]/80 backdrop-blur-md shadow-xl p-5 hover:border-white/20 transition-colors duration-500"
+      className="flex gap-4 rounded-xl border border-white/10 bg-card backdrop-blur-md shadow-xl p-5 hover:border-white/20 transition-colors duration-500"
     >
       <div className="flex flex-col items-center justify-start gap-0.5 rounded-xl border border-white/5 bg-white/5 px-1 py-1.5 self-start">
         <button
@@ -83,7 +83,7 @@ export function EdgecaseCard({
           aria-pressed={optimisticUserVote === "up"}
           className={`p-1 rounded-lg transition cursor-pointer ${optimisticUserVote === "up"
             ? "text-emerald-400 bg-emerald-400/10"
-            : "text-white/40 hover:text-emerald-300 hover:bg-white/10"
+            : "text-subtle-foreground hover:text-emerald-300 hover:bg-white/10"
             }`}
         >
           <ChevronUp className="w-4 h-4" />
@@ -104,7 +104,7 @@ export function EdgecaseCard({
           aria-pressed={optimisticUserVote === "down"}
           className={`p-1 rounded-lg transition cursor-pointer ${optimisticUserVote === "down"
             ? "text-red-400 bg-red-400/10"
-            : "text-white/40 hover:text-red-300 hover:bg-white/10"
+            : "text-subtle-foreground hover:text-red-300 hover:bg-white/10"
             }`}
         >
           <ChevronDown className="w-4 h-4" />
@@ -117,15 +117,15 @@ export function EdgecaseCard({
             <h4 className="text-base font-semibold text-white/90 tracking-tight break-words">
               {title}
             </h4>
-            <button type="button" onClick={onAuthorClick} className="text-[11px] text-white/40 hover:text-white hover:underline cursor-pointer">by @{author}</button>
+            <button type="button" onClick={onAuthorClick} className="text-[11px] text-subtle-foreground hover:text-white hover:underline cursor-pointer">by @{author}</button>
           </div>
-          <p className="text-sm text-white/45 max-w-2xl leading-relaxed">{description}</p>
+          <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">{description}</p>
           <div className="flex flex-wrap gap-2">
             {tags.map((tag) => (
               <Badge
                 key={tag}
                 variant="outline"
-                className="border-white/5 bg-white/5 text-[10px] text-white/50 px-2.5 py-0.5"
+                className="border-white/5 bg-white/5 text-[11px] text-muted-foreground px-2.5 py-0.5"
               >
                 {tag}
               </Badge>
@@ -165,7 +165,7 @@ export function EdgecaseCard({
       <button
         type="button"
         onClick={() => setShowComments((v) => !v)}
-        className="mt-4 flex items-center gap-1.5 self-start text-[11px] font-medium text-white/40 hover:text-white transition-colors cursor-pointer"
+        className="mt-4 flex items-center gap-1.5 self-start text-[11px] font-medium text-subtle-foreground hover:text-white transition-colors cursor-pointer"
       >
         <MessageSquare className="h-3.5 w-3.5" />
         {comments} comment{comments === 1 ? "" : "s"}

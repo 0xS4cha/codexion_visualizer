@@ -48,12 +48,8 @@ export default function GitHubCTA({ pulse }: { pulse: PulseResponse | null }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -15 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#121215]/80 backdrop-blur-md p-6 sm:p-8"
+      className="panel relative overflow-hidden p-6 sm:p-7"
     >
-      <div className="absolute inset-0 -z-10 bg-[#0a0a0d] sm:hidden" />
-
-      <div className="absolute -right-16 -top-16 -z-10 h-44 w-44 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
-      <div className="absolute -left-16 -bottom-16 -z-10 h-44 w-44 rounded-full bg-pink-500/10 blur-3xl pointer-events-none" />
 
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
@@ -96,7 +92,7 @@ export default function GitHubCTA({ pulse }: { pulse: PulseResponse | null }) {
             <Github className="w-5 h-5 text-white/80" />
             Support Codexion Visualizer
           </h3>
-          <p className="text-sm text-white/45 max-w-xl leading-relaxed">
+          <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
             This visualizer is <strong>100% free and open-source</strong>. It was built to help 42 students debug and optimize their scheduler algorithms. If this helper saved you time, please support us with a star or contribute an issue!
           </p>
         </div>
@@ -110,15 +106,15 @@ export default function GitHubCTA({ pulse }: { pulse: PulseResponse | null }) {
               >
                 <AvatarGroup>
                   {previewUsers.map((u) => (
-                    <Avatar key={u.username} className="h-6 w-6 border-2 border-[#121215]">
+                    <Avatar key={u.username} className="h-6 w-6 border-2 border-card">
                       <AvatarImage src={u.avatar_url} alt={u.username} />
-                      <AvatarFallback className="text-[10px]">
+                      <AvatarFallback className="text-[11px]">
                         {u.username?.slice(0, 2).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
                   ))}
                   {remainingCount > 0 && (
-                    <AvatarGroupCount className="h-6 w-6 border-2 border-[#121215] bg-[#121215]">
+                    <AvatarGroupCount className="h-6 w-6 border-2 border-card bg-secondary">
                       +{remainingCount}
                     </AvatarGroupCount>
                   )}
@@ -126,7 +122,7 @@ export default function GitHubCTA({ pulse }: { pulse: PulseResponse | null }) {
 
                 <Eye
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 text-white/40 transition-all duration-200 group-hover:text-white/80 group-hover:translate-x-0.5"
+                  className="h-3.5 w-3.5 text-subtle-foreground transition-all duration-200 group-hover:text-white/80 group-hover:translate-x-0.5"
                 />
               </button>
           )}
@@ -152,7 +148,7 @@ export default function GitHubCTA({ pulse }: { pulse: PulseResponse | null }) {
             )}
             <Eye
               aria-hidden="true"
-              className="h-3.5 w-3.5 text-white/40 transition-all duration-200 group-hover:text-white/80 group-hover:translate-x-0.5"
+              className="h-3.5 w-3.5 text-subtle-foreground transition-all duration-200 group-hover:text-white/80 group-hover:translate-x-0.5"
             />
           </button>
         </div>
@@ -213,7 +209,7 @@ export default function GitHubCTA({ pulse }: { pulse: PulseResponse | null }) {
 
         {repo && (
           <div className="flex flex-col gap-1.5 max-w-sm">
-            <div className="flex justify-between text-[11px] text-white/40">
+            <div className="flex justify-between text-[11px] text-subtle-foreground">
               <span>Next goal: {starGoal.toLocaleString()} stars</span>
               <span className="tabular-nums">{repo.stars} / {starGoal}</span>
             </div>
@@ -225,7 +221,7 @@ export default function GitHubCTA({ pulse }: { pulse: PulseResponse | null }) {
           </div>
         )}
 
-        <div className="flex items-center gap-4 border-t border-white/5 pt-4 text-xs text-white/30">
+        <div className="flex items-center gap-4 border-t border-white/5 pt-4 text-xs text-subtle-foreground">
           <div className="flex items-center gap-1">
             <Heart className="w-3.5 h-3.5 text-red-500 fill-current" />
             <span>Built by 42 students for 42 students</span>

@@ -8,9 +8,9 @@ export function BackButton() {
     <Button
       variant="ghost"
       onClick={() => navigate("/")}
-      className="w-fit text-white/50 hover:text-white hover:bg-white/5 group"
+      className="h-8 w-fit px-3 text-[13px] text-muted-foreground hover:text-foreground hover:bg-white/[0.04] group"
     >
-      <ArrowLeft className="w-4 h-4 mr-2 transition-transform group-hover:-translate-x-1" />
+      <ArrowLeft className="w-3.5 h-3.5 mr-1.5 transition-transform group-hover:-translate-x-1" />
       Back to Visualizer
     </Button>
   );

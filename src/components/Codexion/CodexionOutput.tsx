@@ -3,7 +3,6 @@ import { Upload, Download, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { useAppSelector, useAppDispatch } from '@/store/hooks';
 import { setCommand, setOutput } from "@/store/features/inputSlice";
-import ShinyText from "@/components/ui/TextAnimations/ShinyText/ShinyText";
 import { downloadBlob } from "@/lib/exporters";
 import { splitImportedLog } from "@/lib/importLog";
 
@@ -41,22 +40,21 @@ export default function CodexionOutput() {
         if (file) importFile(file);
     };
 
-    const iconButton = "rounded-md p-1.5 text-white/50 hover:bg-white/10 hover:text-white transition cursor-pointer";
+    const iconButton = "icon-btn";
 
     return (
-        <div className="flex flex-col rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-4">
-            <div className="flex w-full flex-1 flex-col gap-2 self-stretch p-4">
-                <div className="mb-2 flex justify-between items-center text-sm font-medium text-white/80">
-                    <ShinyText
-                        text="Logs Codexion"
-                        className="text-sm"
-                        color="#888"
-                        shineColor="#fff"
-                        speed={4}
-                        spread={90}
-                    />
-                    <div className="flex items-center gap-1">
-                        <span className="mr-1 text-white/40 text-xs">{lineCount > 0 ? `${lineCount} lines` : "Paste, drop or import"}</span>
+        <section className="panel flex flex-col" aria-labelledby="logs-title">
+            <div className="panel-header">
+                <div className="flex flex-col gap-0.5">
+                    <span className="eyebrow">02 · Output</span>
+                    <h2 id="logs-title" className="panel-title flex items-baseline gap-2">
+                        Logs
+                        <span className="font-mono text-xs font-normal text-subtle-foreground tabular-nums">
+                            {lineCount > 0 ? `${lineCount.toLocaleString()} lines` : "paste, drop or import"}
+                        </span>
+                    </h2>
+                </div>
+                <div className="flex items-center gap-0.5 -mr-1.5">
                         <button type="button" className={iconButton} onClick={() => fileInputRef.current?.click()} title="Import a log file" aria-label="Import a log file">
                             <Upload className="h-3.5 w-3.5" />
                         </button>
@@ -87,8 +85,9 @@ export default function CodexionOutput() {
                                 e.target.value = "";
                             }}
                         />
-                    </div>
                 </div>
+            </div>
+            <div className="p-5">
                 <div
                     className="relative"
                     onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
@@ -103,17 +102,17 @@ export default function CodexionOutput() {
 4 2 is debugging
 5 2 is refactoring
 ...`}
-                        className="min-h-[160px] w-full resize-y rounded-lg border border-white/10 bg-black/30 px-4 py-3 font-mono text-sm text-white/90 placeholder:text-white/30 focus:border-white/30 focus:outline-none focus:ring-1 focus:ring-white/20"
+                        className="field min-h-[180px] resize-y px-3.5 py-3 leading-relaxed"
                         spellCheck={false}
                         aria-label="Codexion log output"
                     />
                     {isDragging && (
-                        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-lg border-2 border-dashed border-white/40 bg-black/70 text-sm text-white/80">
+                        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-md border border-dashed border-white/40 bg-background/85 text-sm font-medium text-foreground">
                             Drop your log file here
                         </div>
                     )}
                 </div>
             </div>
-        </div>
+        </section>
     )
 }

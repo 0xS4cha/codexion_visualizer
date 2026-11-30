@@ -69,19 +69,19 @@ export function EdgecaseComments({ edgecaseId, currentLogin, onCountChange }: Ed
   return (
     <div className="mt-3 space-y-3 border-t border-white/5 pt-3">
       {comments === null ? (
-        <p className="text-xs text-white/40">Loading comments…</p>
+        <p className="text-xs text-subtle-foreground">Loading comments…</p>
       ) : comments.length === 0 ? (
-        <p className="text-xs text-white/40">No comments yet. Be the first to share a hint!</p>
+        <p className="text-xs text-subtle-foreground">No comments yet. Be the first to share a hint!</p>
       ) : (
         <ul className="space-y-2">
           {comments.map((c) => (
             <li key={c.id} className="rounded-lg bg-white/5 px-3 py-2">
-              <div className="flex items-center justify-between gap-2 text-[10px] text-white/40">
+              <div className="flex items-center justify-between gap-2 text-[11px] text-subtle-foreground">
                 <span>
                   @{c.author} · {formatDate(c.createdAt)}
                 </span>
                 {currentLogin === c.author && (
-                  <button type="button" onClick={() => remove(c.id)} className="text-white/40 hover:text-red-300 cursor-pointer" aria-label="Delete comment">
+                  <button type="button" onClick={() => remove(c.id)} className="text-subtle-foreground hover:text-red-300 cursor-pointer" aria-label="Delete comment">
                     <Trash2 className="h-3 w-3" />
                   </button>
                 )}
@@ -101,7 +101,7 @@ export function EdgecaseComments({ edgecaseId, currentLogin, onCountChange }: Ed
             className="w-full resize-y rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-xs text-white/90 placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-white/20"
           />
           <div className="flex items-center justify-between">
-            <span className="text-[10px] text-white/30">{text.length}/{MAX_COMMENT}</span>
+            <span className="text-[11px] text-subtle-foreground">{text.length}/{MAX_COMMENT}</span>
             <button
               type="button"
               onClick={submit}

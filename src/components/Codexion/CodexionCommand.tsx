@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Share, Dices, RefreshCw, ChevronDown, AlertCircle } from "lucide-react";
 import { useLiveConnection } from "@/hooks/useLiveConnection";
-import ShinyText from "@/components/ui/TextAnimations/ShinyText/ShinyText";
 import LiveHelpPopover from "@/components/Codexion/LiveHelpPopover";
 import { runCodexionSimulationWithParams } from "@/core/codexionLocalSimulation";
 import {
@@ -100,71 +99,69 @@ export default function CodexionCommand() {
     const fieldError = (key: keyof CodexionParams) => errors.find((e) => e.field === key)?.message;
 
     return (
-        <div className="flex flex-col rounded-xl border border-white/10 bg-white/5 backdrop-blur-md  p-4">
-            <div className="flex w-full flex-1 flex-col gap-2 self-stretch p-4">
-                <div className="mb-2 flex justify-between items-center gap-2 text-sm font-medium text-white/80">
-                    <ShinyText
-                        text="Params Codexion"
-                        className="text-sm"
-                        color="#888"
-                        shineColor="#fff"
-                        speed={4}
-                        spread={90}
-                    />
-                    <div className="flex items-center gap-1 rounded-lg bg-black/30 p-0.5 text-[11px]">
+        <section className="panel flex flex-col" aria-labelledby="params-title">
+            <div className="panel-header">
+                <div className="flex flex-col gap-0.5">
+                    <span className="eyebrow">01 · Input</span>
+                    <h2 id="params-title" className="panel-title">Parameters</h2>
+                </div>
+                <div className="flex items-center gap-0.5 rounded-md border border-border bg-black/25 p-0.5 text-xs" role="tablist" aria-label="Input mode">
                         {(["raw", "form"] as Mode[]).map((m) => (
                             <button
                                 key={m}
                                 type="button"
+                                role="tab"
+                                aria-selected={mode === m}
                                 onClick={() => setMode(m)}
-                                className={`rounded-md px-2 py-1 cursor-pointer ${mode === m ? "bg-white/15 text-white" : "text-white/50 hover:text-white/80"}`}
+                                className={`rounded-[5px] px-2.5 py-1 font-medium transition-colors ${mode === m ? "bg-white/10 text-foreground" : "text-subtle-foreground hover:text-foreground"}`}
                             >
                                 {m === "raw" ? "Command" : "Form"}
                             </button>
                         ))}
-                    </div>
                 </div>
-
+            </div>
+            <div className="flex flex-col gap-3 p-5">
                 {mode === "raw" ? (
                     <textarea
                         value={command}
                         onChange={(e) => dispatch(setCommand(e.target.value))}
                         placeholder={`./codexion <coders> <time_to_burnout> <time_to_compile> <time_to_debug> <time_to_refactor> <nb_compiles_required> <dongle_cooldown> <scheduler>`}
-                        className="flex-1 min-h-[80px] resize-none rounded-lg border border-white/10 bg-black/30 px-4 py-3 font-mono text-sm text-white/90 placeholder:text-white/30 focus:border-white/30 focus:outline-none focus:ring-1 focus:ring-white/20"
+                        className="field min-h-[92px] resize-none px-3.5 py-3 leading-relaxed"
                         spellCheck={false}
                         aria-label="Codexion command"
                     />
                 ) : (
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-2.5">
                         {PARAM_FIELDS.map((f) => (
                             <label key={f.key} className="flex flex-col gap-1">
-                                <span className="text-[10px] uppercase tracking-wider text-white/40">{f.label}</span>
+                                <span className="eyebrow tracking-[0.08em]">{f.label}</span>
                                 <input
                                     type="number"
                                     min={f.min}
                                     max={f.max}
                                     value={formParams[f.key] as number}
                                     onChange={(e) => updateField(f.key, e.target.value)}
-                                    className={`h-9 rounded-lg border bg-black/30 px-2.5 font-mono text-sm text-white/90 focus:outline-none focus:ring-1 focus:ring-white/20 ${fieldError(f.key) ? "border-red-500/50" : "border-white/10"}`}
+                                    aria-invalid={!!fieldError(f.key)}
+                                    className={`field h-9 px-2.5 tabular-nums ${fieldError(f.key) ? "!border-destructive/60" : ""}`}
                                 />
                             </label>
                         ))}
                         <label className="flex flex-col gap-1">
-                            <span className="text-[10px] uppercase tracking-wider text-white/40">Scheduler</span>
+                            <span className="eyebrow tracking-[0.08em]">Scheduler</span>
                             <select
                                 value={formParams.scheduler}
                                 onChange={(e) => updateField("scheduler", e.target.value)}
-                                className="h-9 rounded-lg border border-white/10 bg-black/30 px-2 text-sm text-white/90 focus:outline-none cursor-pointer"
+                                className="field h-9 px-2 cursor-pointer"
                             >
-                                <option value="fifo" className="bg-[#121215]">fifo</option>
-                                <option value="edf" className="bg-[#121215]">edf</option>
+                                <option value="fifo" className="bg-popover">fifo</option>
+                                <option value="edf" className="bg-popover">edf</option>
                             </select>
                         </label>
                     </div>
                 )}
 
                 {errors.length > 0 && (
-                    <ul className="space-y-1 rounded-lg border border-red-500/15 bg-red-500/5 p-2 text-[11px] text-red-200/80">
+                    <ul className="space-y-1 rounded-md border border-destructive/20 bg-destructive/[0.06] p-2.5 text-xs text-destructive" role="alert">
                         {errors.map((e, i) => (
                             <li key={i} className="flex gap-1.5">
                                 <AlertCircle className="mt-0.5 h-3 w-3 shrink-0" />
@@ -177,16 +174,16 @@ export default function CodexionCommand() {
                 <div className="flex gap-2">
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                            <button type="button" className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] text-white/70 hover:bg-white/10 cursor-pointer">
+                            <button type="button" className="btn-quiet flex-1">
                                 Presets
-                                <ChevronDown className="h-3 w-3" />
+                                <ChevronDown className="h-3.5 w-3.5" />
                             </button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent className="w-72 border-white/10 bg-[#121215] text-white/80">
+                        <DropdownMenuContent className="w-72">
                             {PRESETS.map((p) => (
                                 <DropdownMenuItem key={p.name} onClick={() => applyParams(p.params)} className="flex flex-col items-start gap-0.5">
-                                    <span className="text-xs font-medium">{p.name}</span>
-                                    <span className="text-[10px] text-white/40">{p.description}</span>
+                                    <span className="text-[13px] font-medium">{p.name}</span>
+                                    <span className="text-xs text-muted-foreground">{p.description}</span>
                                 </DropdownMenuItem>
                             ))}
                         </DropdownMenuContent>
@@ -194,7 +191,7 @@ export default function CodexionCommand() {
                     <button
                         type="button"
                         onClick={() => applyParams(randomParams())}
-                        className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] text-white/70 hover:bg-white/10 cursor-pointer"
+                        className="btn-quiet flex-1"
                         title="Generate random edge-case parameters"
                     >
                         <Dices className="h-3.5 w-3.5" />
@@ -202,11 +199,11 @@ export default function CodexionCommand() {
                     </button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 pt-3">
+                <div className="grid grid-cols-2 gap-2 border-t border-border pt-4 mt-1">
                     <button
                         type="button"
                         onClick={handleSimulate}
-                        className="flex justify-center items-center rounded-xl bg-white text-black hover:bg-white/90 px-4 py-2.5 text-xs font-semibold tracking-wide transition active:scale-95 cursor-pointer"
+                        className="btn-signal"
                     >
                         Run Local Simulation
                     </button>
@@ -214,10 +211,10 @@ export default function CodexionCommand() {
                         <button
                             type="button"
                             onClick={isActive ? stopConnection : startConnection}
-                            className={`w-full flex justify-center items-center gap-1.5 rounded-xl border py-2.5 text-xs font-semibold tracking-wide transition active:scale-95 cursor-pointer ${isActive ? 'px-4 border-white/20 bg-white/10 text-white hover:bg-white/15' : 'pl-4 pr-10 border-white/10 bg-white/5 text-white/70 hover:bg-white/10 hover:text-white'}`}
+                            className={`btn-quiet w-full py-2.5 ${isActive ? 'px-4 !border-signal/40 !text-foreground' : 'pl-4 pr-10'}`}
                         >
                             {isActive ? (isConnected ? "Stop Live" : "Connecting…") : "Live Connect"}
-                            {isConnected && <span className="relative flex h-2 w-2 ml-1"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-60"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span></span>}
+                            {isConnected && <span className="relative flex h-2 w-2 ml-1"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-signal opacity-60"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-signal"></span></span>}
                         </button>
 
                         {!isActive && <LiveHelpPopover />}
@@ -226,14 +223,14 @@ export default function CodexionCommand() {
                         <button
                             type="button"
                             onClick={rerun}
-                            className="col-span-2 flex justify-center items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-4 py-2 text-xs font-medium text-white/80 transition active:scale-95 cursor-pointer"
+                            className="btn-quiet col-span-2"
                         >
                             <RefreshCw className="h-3.5 w-3.5" />
                             Rerun program{bridge.exited ? "" : " (restart)"}
                         </button>
                     )}
                     {isConnected && bridge && (
-                        <p className="col-span-2 text-center text-[10px] text-white/40">
+                        <p className="col-span-2 text-center font-mono text-[11px] text-subtle-foreground">
                             Bridge v{bridge.version ?? "?"} · {bridge.exec ? "running your program" : "reading stdin"}
                             {bridge.exited ? ` · exited${bridge.exitCode !== undefined && bridge.exitCode !== null ? ` (code ${bridge.exitCode})` : ""}` : ""}
                         </p>
@@ -243,7 +240,7 @@ export default function CodexionCommand() {
                             type="button"
                             onClick={handleShare}
                             disabled={isSharing}
-                            className="flex justify-center items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-4 py-2 text-xs font-medium text-white/80 transition active:scale-95 cursor-pointer disabled:opacity-50"
+                            className="btn-quiet"
                         >
                             <Share className="h-3.5 w-3.5" />
                             {isSharing ? "Sharing…" : "Share Snapshot"}
@@ -252,12 +249,12 @@ export default function CodexionCommand() {
                     <button
                         type="button"
                         onClick={() => navigate("/hub")}
-                        className={`flex justify-center items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-4 py-2 text-xs font-medium text-white/80 transition active:scale-95 cursor-pointer ${!(hasOutput && !isActive) ? 'col-span-2' : ''}`}
+                        className={`btn-quiet ${!(hasOutput && !isActive) ? 'col-span-2' : ''}`}
                     >
                         {hasCommand ? "Share an edge case" : "Test an edge case"}
                     </button>
                 </div>
             </div>
-        </div>
+        </section>
     )
 }

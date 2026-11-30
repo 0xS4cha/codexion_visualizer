@@ -25,11 +25,8 @@ export default function HubCTA({ hub }: { hub: HubPulse | null }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -15 }}
       transition={{ duration: 0.4, delay: 0.1, ease: "easeOut" }}
-      className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#121215]/80 backdrop-blur-md p-6 sm:p-8 hover:border-white/20 transition-colors duration-500"
+      className="panel relative overflow-hidden p-6 sm:p-7"
     >
-      <div className="absolute inset-0 -z-10 bg-[#0a0a0d] sm:hidden" />
-      <div className="absolute -right-16 -top-16 -z-10 h-44 w-44 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
-      <div className="absolute -left-16 -bottom-16 -z-10 h-44 w-44 rounded-full bg-sky-500/10 blur-3xl pointer-events-none" />
 
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
@@ -50,14 +47,14 @@ export default function HubCTA({ hub }: { hub: HubPulse | null }) {
             <FlaskConical className="w-5 h-5 text-white/80" />
             Edge Case Hub
           </h3>
-          <p className="text-sm text-white/45 max-w-xl leading-relaxed">
+          <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
             Not sure your scheduler survives the tricky cases? Load scenarios that broke other students' Codexion, check your log against them, and share the ones you found.
           </p>
         </div>
 
         {trending.length > 0 && (
           <div className="flex flex-col gap-2">
-            <p className="text-white/40 text-[10px] tracking-wider uppercase font-medium">Top voted</p>
+            <p className="text-subtle-foreground text-[11px] tracking-wider uppercase font-medium">Top voted</p>
             {trending.map((ec, i) => (
               <motion.div
                 key={ec.id}
@@ -67,12 +64,12 @@ export default function HubCTA({ hub }: { hub: HubPulse | null }) {
                 className="group flex items-center gap-3 rounded-lg px-3 py-2.5 bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/15 transition-colors"
               >
                 <span className="flex w-8 shrink-0 flex-col items-center text-white tabular-nums">
-                  <ThumbsUp className="w-3 h-3 text-white/40" />
+                  <ThumbsUp className="w-3 h-3 text-subtle-foreground" />
                   <span className="text-xs font-semibold">{ec.votes}</span>
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-medium text-white/90">{ec.title}</p>
-                  <p className="flex items-center gap-2 truncate text-[11px] text-white/40">
+                  <p className="flex items-center gap-2 truncate text-[11px] text-subtle-foreground">
                     <span>by @{ec.author}</span>
                     {ec.commentCount > 0 && (
                       <span className="flex items-center gap-1">
@@ -81,7 +78,7 @@ export default function HubCTA({ hub }: { hub: HubPulse | null }) {
                       </span>
                     )}
                     {ec.tags.slice(0, 2).map((tag) => (
-                      <span key={tag} className="hidden sm:inline rounded-full border border-white/5 bg-white/5 px-2 text-[10px] text-white/50">
+                      <span key={tag} className="hidden sm:inline rounded-full border border-white/5 bg-white/5 px-2 text-[11px] text-muted-foreground">
                         {tag}
                       </span>
                     ))}

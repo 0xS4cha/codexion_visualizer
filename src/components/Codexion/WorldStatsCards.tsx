@@ -14,14 +14,14 @@ export function StatTile({ icon, label, value, hint, delay }: { icon: ReactNode;
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.4 }}
-      className="rounded-2xl border border-white/10 bg-[#121215]/80 backdrop-blur-md px-4 py-3.5 hover:border-white/20 transition-colors duration-500"
+      className="rounded-xl border border-white/10 bg-card backdrop-blur-md px-4 py-3.5 hover:border-white/20 transition-colors duration-500"
     >
-      <p className="flex items-center gap-1.5 text-white/40 text-[10px] tracking-wider uppercase font-medium">
+      <p className="flex items-center gap-1.5 text-subtle-foreground text-[11px] tracking-wider uppercase font-medium">
         {icon}
         {label}
       </p>
       <p className="mt-2 text-xl font-bold text-white tabular-nums leading-none">{value}</p>
-      {hint && <p className="mt-1.5 text-[11px] text-white/40 truncate">{hint}</p>}
+      {hint && <p className="mt-1.5 text-[11px] text-subtle-foreground truncate">{hint}</p>}
     </motion.div>
   );
 }
@@ -72,7 +72,7 @@ export function ProductCard({ product }: { product: StatsResponse["product"] }) 
   ];
 
   return (
-    <Card className="gap-2 h-full bg-[#121215]/80 backdrop-blur-md border-white/10 shadow-xl rounded-2xl hover:border-white/20 transition-colors duration-500">
+    <Card className="gap-2 h-full bg-card backdrop-blur-sm border-border shadow-none rounded-[10px] hover:border-white/20 transition-colors duration-500">
       <CardHeader className="pb-2">
         <CardTitle className="text-sm font-semibold text-white/90">Community activity</CardTitle>
       </CardHeader>
@@ -84,7 +84,7 @@ export function ProductCard({ product }: { product: StatsResponse["product"] }) 
               className="flex items-center justify-between rounded-lg px-3 py-2.5 text-xs bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
             >
               <span className="flex items-center gap-2 text-white/80 font-medium">
-                <Icon className="w-3.5 h-3.5 text-white/50" />
+                <Icon className="w-3.5 h-3.5 text-muted-foreground" />
                 {label}
               </span>
               <span className="text-white font-semibold tabular-nums">{value.toLocaleString()}</span>
@@ -101,14 +101,14 @@ export function StatsSkeleton() {
     <div className="space-y-6" aria-busy="true" aria-label="Loading statistics">
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         {Array.from({ length: 5 }, (_, i) => (
-          <Skeleton key={i} className="h-[86px] rounded-2xl bg-white/5" />
+          <Skeleton key={i} className="h-[86px] rounded-xl bg-white/5" />
         ))}
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        <Skeleton className="h-[520px] rounded-2xl bg-white/5" />
+        <Skeleton className="h-[520px] rounded-xl bg-white/5" />
         <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-6">
           {Array.from({ length: 6 }, (_, i) => (
-            <Skeleton key={i} className="h-[250px] rounded-2xl bg-white/5" />
+            <Skeleton key={i} className="h-[250px] rounded-xl bg-white/5" />
           ))}
         </div>
       </div>

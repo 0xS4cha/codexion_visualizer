@@ -6,7 +6,7 @@ import Footer from "@/components/Codexion/Footer";
 
 export default function Terms() {
   return (
-    <div className="min-h-screen bg-[#0a0a0d] text-white/90  selection:bg-white/20 selection:text-white">
+    <div className="min-h-screen bg-background text-white/90  ">
       <Header />
       <div className="relative max-w-4xl mx-auto px-6 py-12 pt-24">
         <header className="mb-12 flex flex-col gap-6">
@@ -19,10 +19,11 @@ export default function Terms() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
+            <p className="eyebrow mb-3">Legal</p>
+            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4">
               Terms of Service
             </h1>
-            <p className="text-lg text-white/50 max-w-2xl leading-relaxed">
+            <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
               Guidelines and rules for using the Codexion Visualizer platform, a 42 school student project.
             </p>
           </motion.div>
@@ -37,7 +38,7 @@ export default function Terms() {
           {terms.map((u) => (
             <section>
               <div className="flex items-center gap-3 mb-4">
-                <h2 className="text-2xl font-semibold text-white">{u.id}. {u.title}</h2>
+                <h2 className="flex items-baseline gap-3 text-xl font-semibold tracking-tight text-foreground"><span className="font-mono text-sm font-normal text-subtle-foreground">{String(u.id).padStart(2, "0")}</span>{u.title}</h2>
               </div>
               <p className="text-lg leading-relaxed text-white/60">
                 {u.content}

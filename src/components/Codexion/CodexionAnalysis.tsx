@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { useCodexionSimulation } from "@/hooks/useCodexionSimulation";
-import ShinyText from "@/components/ui/TextAnimations/ShinyText/ShinyText";
 import { AlertTriangle, AlertCircle, Activity, CircleCheck, Download, Crosshair } from "lucide-react";
 import { RULE_LABELS } from "@/core/validateCodexionLog";
 import type { IssueRule, SimulationIssue } from "@/core/validateCodexionLog";
@@ -24,14 +23,14 @@ function IssueRow({ issue, onFocus }: { issue: SimulationIssue; onFocus?: () => 
       </div>
       <div className="flex-1 min-w-0">
         <p className={`text-xs font-medium break-words ${isError ? "text-red-200/80" : "text-amber-200/80"}`}>{issue.message}</p>
-        <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-white/30">
-          <span className="rounded bg-white/5 px-1.5 py-0.5 text-white/45">{RULE_LABELS[issue.rule]}</span>
+        <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-subtle-foreground">
+          <span className="rounded bg-white/5 px-1.5 py-0.5 text-muted-foreground">{RULE_LABELS[issue.rule]}</span>
           {issue.timestamp !== undefined && <span>at {issue.timestamp} ms</span>}
           {issue.coderId !== undefined && <span>Coder {issue.coderId}</span>}
           {issue.line !== undefined && <span>line {issue.line}</span>}
         </div>
       </div>
-      {onFocus && <Crosshair className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/30" />}
+      {onFocus && <Crosshair className="mt-0.5 h-3.5 w-3.5 shrink-0 text-subtle-foreground" />}
     </Wrapper>
   );
 }
@@ -61,22 +60,20 @@ export default function CodexionAnalysis() {
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-      <div className="flex flex-col rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-6">
+      <div className="flex flex-col panel p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-white/80">
-            <ShinyText text="Log Validation" disabled={false} speed={3} className="" />
-          </h2>
+          <h2 className="panel-title">Log validation</h2>
           <div className="flex items-center gap-3">
-            <button type="button" onClick={() => setSeverity(severity === "error" ? "all" : "error")} className={`flex items-center gap-1.5 text-[10px] cursor-pointer ${severity === "error" ? "text-red-300 underline" : "text-red-400"}`}>
+            <button type="button" onClick={() => setSeverity(severity === "error" ? "all" : "error")} className={`flex items-center gap-1.5 text-[11px] cursor-pointer ${severity === "error" ? "text-red-300 underline" : "text-red-400"}`}>
               <AlertCircle className="w-3 h-3" />
-              {errors.length} Errors
+              {errors.length} error{errors.length === 1 ? "" : "s"}
             </button>
-            <button type="button" onClick={() => setSeverity(severity === "warning" ? "all" : "warning")} className={`flex items-center gap-1.5 text-[10px] cursor-pointer ${severity === "warning" ? "text-amber-300 underline" : "text-amber-400"}`}>
+            <button type="button" onClick={() => setSeverity(severity === "warning" ? "all" : "warning")} className={`flex items-center gap-1.5 text-[11px] cursor-pointer ${severity === "warning" ? "text-amber-300 underline" : "text-amber-400"}`}>
               <AlertTriangle className="w-3 h-3" />
-              {warnings.length} Warnings
+              {warnings.length} warning{warnings.length === 1 ? "" : "s"}
             </button>
             {issues.length > 0 && (
-              <button type="button" onClick={() => downloadBlob(issuesToCsv(data), "codexion-issues.csv", "text/csv")} className="text-white/40 hover:text-white/80 cursor-pointer" title="Export issues (CSV)" aria-label="Export issues as CSV">
+              <button type="button" onClick={() => downloadBlob(issuesToCsv(data), "codexion-issues.csv", "text/csv")} className="text-subtle-foreground hover:text-white/80 cursor-pointer" title="Export issues (CSV)" aria-label="Export issues as CSV">
                 <Download className="h-3.5 w-3.5" />
               </button>
             )}
@@ -85,11 +82,11 @@ export default function CodexionAnalysis() {
 
         {ruleCounts.size > 1 && (
           <div className="mb-3 flex flex-wrap gap-1.5">
-            <button type="button" onClick={() => setRule("all")} className={`rounded-full px-2.5 py-1 text-[10px] cursor-pointer ${rule === "all" ? "bg-white text-black" : "bg-white/5 text-white/60 hover:bg-white/10"}`}>
+            <button type="button" onClick={() => setRule("all")} className={`rounded-full px-2.5 py-1 text-[11px] cursor-pointer ${rule === "all" ? "bg-white text-black" : "bg-white/5 text-white/60 hover:bg-white/10"}`}>
               All
             </button>
             {Array.from(ruleCounts.entries()).map(([r, count]) => (
-              <button key={r} type="button" onClick={() => setRule(rule === r ? "all" : r)} className={`rounded-full px-2.5 py-1 text-[10px] cursor-pointer ${rule === r ? "bg-white text-black" : "bg-white/5 text-white/60 hover:bg-white/10"}`}>
+              <button key={r} type="button" onClick={() => setRule(rule === r ? "all" : r)} className={`rounded-full px-2.5 py-1 text-[11px] cursor-pointer ${rule === r ? "bg-white text-black" : "bg-white/5 text-white/60 hover:bg-white/10"}`}>
                 {RULE_LABELS[r]} · {count}
               </button>
             ))}
@@ -98,7 +95,7 @@ export default function CodexionAnalysis() {
 
         <div className="space-y-2 max-h-[460px] overflow-y-auto pr-2 custom-scrollbar">
           {issues.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-10 text-white/40">
+            <div className="flex flex-col items-center justify-center py-10 text-subtle-foreground">
               <CircleCheck className="w-8 h-8 mb-2 text-emerald-500/60" />
               <p className="text-sm">No issues detected. Your log follows every rule we check.</p>
             </div>
@@ -118,32 +115,30 @@ export default function CodexionAnalysis() {
         </div>
       </div>
 
-      <div className="flex flex-col rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-6">
+      <div className="flex flex-col panel p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-white/80">
-            <ShinyText text="Performance Metrics" disabled={false} speed={3} className="" />
-          </h2>
-          <Activity className="w-4 h-4 text-white/30" />
+          <h2 className="panel-title">Performance metrics</h2>
+          <Activity className="w-4 h-4 text-subtle-foreground" />
         </div>
 
         <div className="mb-4 grid grid-cols-3 gap-2 text-center">
           <div className="rounded-lg bg-white/5 p-2">
-            <div className="text-[10px] uppercase text-white/40">Dongle use</div>
+            <div className="text-[11px] uppercase text-subtle-foreground">Dongle use</div>
             <div className="text-sm font-semibold text-white/85">{Math.round(metrics.dongleUtilization * 100)}%</div>
           </div>
           <div className="rounded-lg bg-white/5 p-2">
-            <div className="text-[10px] uppercase text-white/40">Fairness</div>
+            <div className="text-[11px] uppercase text-subtle-foreground">Fairness</div>
             <div className="text-sm font-semibold text-white/85">{metrics.fairness.toFixed(3)}</div>
           </div>
           <div className="rounded-lg bg-white/5 p-2">
-            <div className="text-[10px] uppercase text-white/40">Avg wait</div>
+            <div className="text-[11px] uppercase text-subtle-foreground">Avg wait</div>
             <div className="text-sm font-semibold text-white/85">{Math.round(metrics.avgWait)} ms</div>
           </div>
         </div>
 
         <div className="max-h-[400px] overflow-auto custom-scrollbar">
           <table className="w-full text-left text-[11px]">
-            <thead className="sticky top-0 bg-[#141417] text-white/40">
+            <thead className="sticky top-0 bg-popover text-subtle-foreground">
               <tr>
                 <th className="py-1.5 pr-2 font-medium">Coder</th>
                 <th className="py-1.5 pr-2 font-medium">Compiles</th>
@@ -176,7 +171,7 @@ export default function CodexionAnalysis() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-[10px] text-white/30">
+        <p className="mt-3 text-[11px] text-subtle-foreground">
           Times in ms. Wait = time between asking for dongles and starting to compile. Margin = time left before the burnout deadline when compiling started.
         </p>
       </div>

@@ -16,10 +16,10 @@ type Edgecase = edgecaseData & { id: string };
 function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
   return (
     <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
-      <div className="text-white/40">{icon}</div>
+      <div className="text-subtle-foreground">{icon}</div>
       <div>
         <div className="text-xl font-semibold text-white/90 tabular-nums">{value}</div>
-        <div className="text-[10px] uppercase tracking-wider text-white/40">{label}</div>
+        <div className="text-[11px] uppercase tracking-wider text-subtle-foreground">{label}</div>
       </div>
     </div>
   );
@@ -63,14 +63,15 @@ export default function Profile() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0d] text-white/90">
+    <div className="min-h-screen bg-background text-white/90">
       <Header />
       <main className="mx-auto max-w-5xl px-6 pb-20 pt-24">
         <div className="-ml-4 mb-6">
           <BackButton />
         </div>
-        <h1 className="text-3xl font-bold tracking-tight">@{login}</h1>
-        <p className="mt-2 text-sm text-white/50">Edge cases shared with the community.</p>
+        <p className="eyebrow mt-4">Profile</p>
+        <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-foreground">@{login}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">Edge cases shared with the community.</p>
 
         <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <StatCard icon={<FileText className="h-5 w-5" />} label="Edge cases" value={mine.length} />
@@ -92,17 +93,17 @@ export default function Profile() {
           {failed ? (
             <p className="text-sm text-red-300">Failed to load edge cases.</p>
           ) : cases === null ? (
-            <p className="text-sm text-white/40">Loading…</p>
+            <p className="text-sm text-subtle-foreground">Loading…</p>
           ) : mine.length === 0 ? (
-            <p className="text-sm text-white/40">@{login} has not published any edge case yet.</p>
+            <p className="text-sm text-subtle-foreground">@{login} has not published any edge case yet.</p>
           ) : (
             mine.map((ec) => (
               <div key={ec.id} className="flex flex-col gap-3 rounded-xl border border-white/10 bg-black/20 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0 space-y-1">
                   <h3 className="font-semibold text-white/90 break-words">{ec.title}</h3>
-                  <p className="text-sm text-white/45 break-words">{ec.description}</p>
-                  <p className="font-mono text-[11px] text-white/35 break-all">{ec.command}</p>
-                  <div className="flex gap-3 text-[11px] text-white/40">
+                  <p className="text-sm text-muted-foreground break-words">{ec.description}</p>
+                  <p className="font-mono text-[11px] text-subtle-foreground break-all">{ec.command}</p>
+                  <div className="flex gap-3 text-[11px] text-subtle-foreground">
                     <span>{ec.votes ?? 0} votes</span>
                     <span>{ec.commentCount ?? 0} comments</span>
                   </div>

@@ -1,7 +1,5 @@
-import ShapeGrid from "@/components/ui/Backgrounds/ShapeGrid/ShapeGrid";
-import ShinyText from '@/components/ui/TextAnimations/ShinyText/ShinyText';
-import SplitText from '@/components/ui/TextAnimations/SplitText/SplitText';
-import logo42 from '../assets/42_Logo.svg';
+import PageBackground from "@/components/Codexion/PageBackground";
+import logo42 from "../assets/42_Logo.svg";
 
 export default function Login() {
   const handleLogin = () => {
@@ -9,66 +7,32 @@ export default function Login() {
   };
 
   return (
-    <div className="relative h-screen w-full overflow-x-hidden">
-      <div className="fixed inset-0 -z-10 bg-[#0a0a0d]">
-        <ShapeGrid
-          speed={0.5}
-          squareSize={40}
-          direction='diagonal'
-          borderColor="#2F293A"
-          hoverFillColor='#222'
-          shape='square'
-          hoverTrailAmount={0}
-        />
-      </div>
+    <div className="relative min-h-screen w-full overflow-x-hidden">
+      <PageBackground />
 
-      <div className="relative z-10 h-full w-full flex flex-col justify-center items-center px-4">
-        <div className="max-w-2xl w-full text-center space-y-12">
-          <div className="space-y-4">
-            <SplitText
-              text="Welcome to Codexion visualizer"
-              tag="h1"
-              className="text-6xl md:text-7xl font-bold text-white mb-4"
-              delay={50}
-              duration={0.8}
-              from={{ opacity: 0, y: 30 }}
-              to={{ opacity: 1, y: 0 }}
-              threshold={0}
-            />
-            <p className="text-xl md:text-2xl text-gray-400 font-light">
-              Connect with your 42 account to get started
-            </p>
-          </div>
+      <main className="relative z-10 flex min-h-screen w-full items-center justify-center px-4">
+        <div className="panel w-full max-w-sm px-8 py-10 text-center">
+          <img src={logo42} alt="42" className="mx-auto h-9 w-9" />
+          <p className="eyebrow mt-8">Codexion Visualizer</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground">Sign in to continue</h1>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Use your 42 account to share edge cases, vote and comment in the hub.
+          </p>
 
-          <div className="flex justify-center pt-8">
-            <button
-              onClick={handleLogin}
-              className="cursor-pointer transition-transform duration-300 hover:scale-105 text-white w-auto px-7 h-[54px] flex justify-center items-center rounded-[50px] font-medium text-xs"
-              style={{
-                background: 'rgba(255, 255, 255, 0.05)',
-                backdropFilter: 'blur(10px)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-              }}
-            >
-              <div className="flex items-center justify-center gap-3">
-                <ShinyText
-                  text="Connect with"
-                  disabled={false}
-                  speed={3}
-                />
-                <img
-                  src={logo42}
-                  alt="42 Logo"
-                  className="w-6 h-6 md:w-7 md:h-7"
-                />
-              </div>
-            </button>
-          </div>
-          <div className="pt-8 text-gray-500 text-sm">
-            <p>Secure authentication powered by 42 OAuth</p>
-          </div>
+          <button
+            type="button"
+            onClick={handleLogin}
+            className="btn-signal mt-8 w-full gap-2.5 py-3"
+          >
+            Continue with
+            <img src={logo42} alt="42" className="h-4 w-4 invert" />
+          </button>
+
+          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-subtle-foreground">
+            Secured by 42 OAuth
+          </p>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

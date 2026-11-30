@@ -12,7 +12,7 @@ import { focusAt } from "@/store/features/viewSlice";
 import type { CodexionSimulationData } from "@/core/simulationClient";
 
 function SummaryColumn({ title, data }: { title: string; data: CodexionSimulationData | null }) {
-  if (!data) return <div className="rounded-lg bg-white/5 p-3 text-xs text-white/40">{title}: computing…</div>;
+  if (!data) return <div className="rounded-lg bg-white/5 p-3 text-xs text-subtle-foreground">{title}: computing…</div>;
   const m = data.metrics;
   const outcome = outcomeLabel(m);
   const errors = data.issues.filter((i) => i.type === "error").length;
@@ -56,7 +56,7 @@ export default function CodexionCompare() {
 
   if (!complete) {
     return (
-      <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-6 text-sm text-white/60">
+      <div className="flex items-start gap-3 panel p-6 text-sm text-white/60">
         <Info className="mt-0.5 h-4 w-4 shrink-0" />
         Paste the full command (8 arguments) to compare your log with the reference simulation.
       </div>
@@ -65,9 +65,9 @@ export default function CodexionCompare() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-5">
+      <div className="panel p-5">
         <div className="mb-4 flex items-center gap-2">
-          <GitCompare className="h-4 w-4 text-white/50" />
+          <GitCompare className="h-4 w-4 text-muted-foreground" />
           <h2 className="text-sm font-semibold uppercase tracking-widest text-white/80">Reference comparison</h2>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -86,12 +86,12 @@ export default function CodexionCompare() {
                   <div className="mb-1 font-semibold">First divergence at {comparison.firstDivergence.timestamp} ms</div>
                   {describeDivergence(comparison.firstDivergence)}
                 </button>
-                <p className="text-[11px] text-white/40">
+                <p className="text-[11px] text-subtle-foreground">
                   {comparison.matchingCoders}/{comparison.totalCoders} coders match the reference exactly. Diverging is not always a bug — thread scheduling is not deterministic — but a different outcome usually is.
                 </p>
                 {comparison.divergences.length > 1 && (
                   <details className="text-xs text-white/60">
-                    <summary className="cursor-pointer text-white/50">All divergences ({comparison.divergences.length})</summary>
+                    <summary className="cursor-pointer text-muted-foreground">All divergences ({comparison.divergences.length})</summary>
                     <ul className="mt-2 max-h-48 space-y-1 overflow-y-auto">
                       {comparison.divergences.map((d) => (
                         <li key={d.coderId}>

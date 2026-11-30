@@ -34,18 +34,18 @@ export function BreakdownCard({
   const interactive = Boolean(onRowClick);
 
   return (
-    <Card className="gap-2 h-full bg-[#121215]/80 backdrop-blur-md border-white/10 shadow-xl rounded-2xl overflow-hidden hover:border-white/20 transition-colors duration-500">
+    <Card className="gap-2 h-full bg-card backdrop-blur-sm border-border shadow-none rounded-[10px] overflow-hidden hover:border-white/20 transition-colors duration-500">
       <CardHeader className="pb-2">
         <CardTitle className="text-sm font-semibold text-white/90">{title}</CardTitle>
       </CardHeader>
 
       <CardContent className="flex flex-col">
-        <div className="text-white/40 mb-3 flex items-center justify-between text-[10px] tracking-wider uppercase font-medium">
+        <div className="text-subtle-foreground mb-3 flex items-center justify-between text-[11px] tracking-wider uppercase font-medium">
           <span>{title}</span>
           <span>Visits</span>
         </div>
         {rows.length === 0 && (
-          <p className="text-white/30 text-xs py-6 text-center">No data for this period</p>
+          <p className="text-subtle-foreground text-xs py-6 text-center">No data for this period</p>
         )}
         <div className={cn("space-y-2", expanded && "max-h-80 overflow-y-auto pr-1")}>
           {visibleRows.map((row, i) => {
@@ -94,7 +94,7 @@ export function BreakdownCard({
           <button
             type="button"
             onClick={() => setExpanded((e) => !e)}
-            className="mt-3 self-center flex items-center gap-1 text-[11px] font-medium text-white/50 hover:text-white transition-colors cursor-pointer"
+            className="mt-3 self-center flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-white transition-colors cursor-pointer"
           >
             {expanded ? "Show less" : `Show all ${rows.length}`}
             <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", expanded && "rotate-180")} />

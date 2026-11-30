@@ -1,14 +1,14 @@
 {
   "$schema": "https://unpkg.com/knip/schema.json",
-  "entry": [
-    "src/index.tsx"
-  ],
-  "project": [
-    "src/**/*.{ts,tsx}"
+  "entry": ["api/**/*.ts"],
+  "project": ["src/**/*.{ts,tsx}", "api/**/*.ts"],
+  "ignoreDependencies": [
+    "@fontsource-variable/geist",
+    "@fontsource-variable/geist-mono",
+    "shadcn",
+    "tw-animate-css"
   ],
   "vite": {
-    "entry": [
-      "vite.config.ts"
-    ]
+    "entry": ["vite.config.ts"]
   }
 }

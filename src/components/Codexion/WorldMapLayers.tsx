@@ -53,7 +53,7 @@ export function CityMarkers({ cities, onSelect }: { cities: CityStat[]; onSelect
                 style={{ width: size, height: size }}
               />
             </MarkerContent>
-            <MarkerTooltip className="bg-[#121215]/90 backdrop-blur-xl border border-white/20 rounded-lg px-2.5 py-1.5 text-xs text-white shadow-xl">
+            <MarkerTooltip className="bg-popover/95 backdrop-blur-xl border border-white/20 rounded-lg px-2.5 py-1.5 text-xs text-white shadow-xl">
               <span className="font-semibold">
                 {countryFlag(city.country)} {city.city}
               </span>
@@ -76,10 +76,10 @@ export function LatestVisit({ visits }: { visits: RecentVisit[] }) {
       <MarkerContent>
         <span className="relative flex size-3">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
-          <span className="relative inline-flex size-3 rounded-full bg-emerald-400 border border-[#0a0a0d]" />
+          <span className="relative inline-flex size-3 rounded-full bg-emerald-400 border border-background" />
         </span>
       </MarkerContent>
-      <MarkerTooltip className="bg-[#121215]/90 backdrop-blur-xl border border-white/20 rounded-lg px-2.5 py-1.5 text-xs text-white shadow-xl">
+      <MarkerTooltip className="bg-popover/95 backdrop-blur-xl border border-white/20 rounded-lg px-2.5 py-1.5 text-xs text-white shadow-xl">
         Latest visit · {countryFlag(latest.country)} {latest.city}
       </MarkerTooltip>
     </MapMarker>

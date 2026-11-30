@@ -73,14 +73,14 @@ export function OverviewCard({ periodLabel, visits, uniqueVisitors, growth, show
   const GrowthIcon = growth === null || growth > 0 ? TrendingUp : growth < 0 ? TrendingDown : Minus;
 
   return (
-    <Card className="bg-[#121215]/80 backdrop-blur-md border-white/10 shadow-xl rounded-2xl h-full flex flex-col hover:border-white/20 transition-colors duration-500">
+    <Card className="bg-card backdrop-blur-sm border-border shadow-none rounded-[10px] h-full flex flex-col hover:border-white/20 transition-colors duration-500">
       <CardHeader className="pb-2 flex-none">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <p className="text-white/40 pb-2 text-[10px] tracking-wider uppercase font-medium">
+          <p className="text-subtle-foreground pb-2 text-[11px] tracking-wider uppercase font-medium">
             Visits in {periodLabel}
           </p>
           <p className="text-3xl leading-none font-bold text-white tracking-tight tabular-nums">{visits.toLocaleString()}</p>
-          {/* <p className="text-white/50 text-xs mt-2 tabular-nums">
+          {/* <p className="text-muted-foreground text-xs mt-2 tabular-nums">
             {uniqueVisitors.toLocaleString()} unique visitors
           </p> */}
         </motion.div>
@@ -102,12 +102,12 @@ export function OverviewCard({ periodLabel, visits, uniqueVisitors, growth, show
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.5 }} className="border-white/10 mt-auto border-t pt-5">
-          <p className="text-white/40 text-[10px] tracking-wider uppercase font-medium text-center">
+          <p className="text-subtle-foreground text-[11px] tracking-wider uppercase font-medium text-center">
             Device category
           </p>
 
           {formattedDevices.length === 0 ? (
-            <p className="text-white/30 text-xs py-8 text-center">No data for this period</p>
+            <p className="text-subtle-foreground text-xs py-8 text-center">No data for this period</p>
           ) : (
             <>
               <ChartContainer
@@ -123,7 +123,7 @@ export function OverviewCard({ periodLabel, visits, uniqueVisitors, growth, show
                     innerRadius={36}
                     outerRadius={56}
                     strokeWidth={3}
-                    stroke="#121215"
+                    stroke="#111113"
                   />
                 </PieChart>
               </ChartContainer>
@@ -138,7 +138,7 @@ export function OverviewCard({ periodLabel, visits, uniqueVisitors, growth, show
                     whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.05)" }}
                     className="text-center rounded-lg p-1 transition-colors cursor-default"
                   >
-                    <p className="text-white/60 flex items-center justify-center gap-1.5 text-[10px] tracking-wide uppercase font-semibold">
+                    <p className="text-white/60 flex items-center justify-center gap-1.5 text-[11px] tracking-wide uppercase font-semibold">
                       <span className="size-2 rounded-full shadow-sm" style={{ backgroundColor: device.fill }} />
                       {device.name}
                     </p>

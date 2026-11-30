@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Sunflower:wght@300&display=swap');
-@import "./fonts.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -42,40 +42,52 @@
 }
 
 .dark {
-  --background: rgba(10, 10, 10, 0.516);
-  --foreground: rgb(250, 250, 250);
-  --card: rgba(23, 23, 23, 0.778);
-  --card-foreground: rgb(250, 250, 250);
-  --popover: rgb(23, 23, 23);
-  --popover-foreground: rgb(250, 250, 250);
-  --primary: rgb(229, 229, 229);
-  --primary-foreground: rgb(23, 23, 23);
-  --secondary: rgb(38, 38, 38);
-  --secondary-foreground: rgb(250, 250, 250);
-  --muted: rgb(38, 38, 38);
-  --muted-foreground: rgb(161, 161, 161);
-  --accent: rgb(38, 38, 38);
-  --accent-foreground: rgb(250, 250, 250);
-  --destructive: rgb(255, 100, 103);
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.15);
-  --ring: rgb(115, 115, 115);
-  --chart-1: rgb(212, 212, 212);
-  --chart-2: rgb(115, 115, 115);
-  --chart-3: rgb(82, 82, 82);
-  --chart-4: rgb(64, 64, 64);
-  --chart-5: rgb(38, 38, 38);
-  --sidebar: rgb(23, 23, 23);
-  --sidebar-foreground: rgb(250, 250, 250);
-  --sidebar-primary: rgb(20, 71, 230);
-  --sidebar-primary-foreground: rgb(250, 250, 250);
-  --sidebar-accent: rgb(38, 38, 38);
-  --sidebar-accent-foreground: rgb(250, 250, 250);
-  --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: rgb(115, 115, 115);
+  /* Monochrome: cool zinc neutrals, white as the only accent */
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: rgb(17 17 19 / 0.9);
+  --card-foreground: #fafafa;
+  --popover: #111113;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #09090b;
+  --secondary: #1c1c1f;
+  --secondary-foreground: #fafafa;
+  --muted: #1c1c1f;
+  --muted-foreground: #a1a1aa;
+  --accent: #1f1f23;
+  --accent-foreground: #fafafa;
+  --destructive: #f87171;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: rgb(255 255 255 / 0.3);
+  --chart-1: #e4e4e7;
+  --chart-2: #a1a1aa;
+  --chart-3: #71717a;
+  --chart-4: #52525b;
+  --chart-5: #3f3f46;
+  --sidebar: #111113;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #fafafa;
+  --sidebar-primary-foreground: #09090b;
+  --sidebar-accent: #1f1f23;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-ring: rgb(255 255 255 / 0.3);
+
+  --signal: #fafafa;
+  --signal-foreground: #09090b;
+  --subtle-foreground: #8b8b94;
 }
 
 @theme inline {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -131,7 +143,20 @@
   }
 
   html {
-    font-family: 'Sunflower', sans-serif;
+    @apply font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: rgb(255 255 255 / 0.2);
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  p, li, h1, h2, h3 {
+    text-wrap: pretty;
   }
 
   button:not(:disabled),
@@ -165,29 +190,72 @@
 
 }
 
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
 ::-webkit-scrollbar-track {
-  background: rgba(10, 10, 10, 0.3);
-  border-radius: 10px;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(85, 85, 85, 0.6) 0%, rgba(255, 92, 122, 0.6) 100%);
+  background: oklch(1 0 0 / 0.12);
   border-radius: 10px;
-  border: 2px solid rgba(10, 10, 10, 0.3);
-  transition: all 0.3s ease;
+  border: 3px solid transparent;
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(85, 85, 85, 0.8) 0%, rgba(255, 92, 122, 0.8) 100%);
-  border: 2px solid rgba(255, 255, 255, 0.1);
-}
-
-::-webkit-scrollbar-thumb:active {
-  background: linear-gradient(180deg, rgba(85, 85, 85, 1) 0%, rgba(255, 92, 122, 1) 100%);
+  background: oklch(1 0 0 / 0.22);
+  background-clip: padding-box;
 }
 
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(85, 85, 85, 0.6) rgba(10, 10, 10, 0.3);
+  scrollbar-color: oklch(1 0 0 / 0.14) transparent;
+}
+
+/* ---------- Instrument primitives ---------- */
+@layer components {
+  .panel {
+    @apply rounded-[10px] border border-border bg-card backdrop-blur-sm;
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.04), 0 1px 2px oklch(0 0 0 / 0.3);
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between gap-3 border-b border-border px-5 py-3.5;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-subtle-foreground;
+  }
+
+  .panel-title {
+    @apply text-sm font-semibold tracking-tight text-foreground;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-input bg-black/25 font-mono text-[13px] text-foreground placeholder:text-subtle-foreground/70 transition-colors;
+    @apply hover:border-white/20 focus:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/10;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md text-[13px] font-medium transition-[background-color,color,border-color,transform] duration-150 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-signal {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md text-[13px] font-medium transition-[background-color,color,border-color,transform] duration-150 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+    @apply bg-signal px-4 py-2.5 font-semibold text-signal-foreground hover:bg-white/85;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md text-[13px] font-medium transition-[background-color,color,border-color,transform] duration-150 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+    @apply border border-border bg-white/[0.03] px-3 py-2 text-muted-foreground hover:border-white/20 hover:bg-white/[0.06] hover:text-foreground;
+  }
+
+  .icon-btn {
+    @apply inline-flex size-8 items-center justify-center rounded-md text-subtle-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground;
+  }
 }

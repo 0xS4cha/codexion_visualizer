@@ -74,7 +74,7 @@ export default function PlaybackControls({ start, end, entries }: PlaybackContro
         aria-label="Playback speed"
       >
         {PLAYBACK_SPEEDS.map((s) => (
-          <option key={s} value={s} className="bg-[#121215]">
+          <option key={s} value={s} className="bg-popover">
             {s}×
           </option>
         ))}
