@@ -11,6 +11,11 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
+if (!firebaseConfig.apiKey) {
+  // getAuth() throws on a missing key; the route ErrorBoundary turns that into a readable page.
+  console.warn("[codexion] VITE_FIREBASE_* env vars are missing: Hub, profiles and comments are unavailable.");
+}
+
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);

@@ -1,11 +1,13 @@
 import { createBrowserRouter } from "react-router-dom";
 import Layout from "@/pages/Layout";
+import RouteError from "@/pages/RouteError";
 
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: Layout,
+    ErrorBoundary: RouteError,
     children: [
         {
             index: true,
