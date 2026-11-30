@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  Source of public/og-image.png (1200x630 social preview).
+  Regenerate with: node scripts/og/render.mjs
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: "Geist"; src: url("../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Geist Mono"; src: url("../../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+
+  :root {
+    --bg: #09090b; --panel: #111113; --border: rgb(255 255 255 / 0.08);
+    --fg: #fafafa; --muted: #a1a1aa; --subtle: #8b8b94;
+    --dongle: rgba(251, 191, 36, 0.9); --compile: rgba(96, 165, 250, 0.9);
+    --debug: rgba(167, 139, 250, 0.9); --refactor: rgba(52, 211, 153, 0.9); --burn: rgba(248, 113, 113, 0.9);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; background: var(--bg); overflow: hidden; }
+  body {
+    font-family: "Geist", sans-serif; color: var(--fg); -webkit-font-smoothing: antialiased;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px; background-position: -1px -1px;
+    position: relative;
+  }
+  body::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 20%, transparent 0%, var(--bg) 70%); }
+  .wrap { position: relative; z-index: 1; height: 100%; padding: 64px 72px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand img { width: 44px; height: 44px; }
+  .brand .sep { width: 1px; height: 28px; background: rgb(255 255 255 / 0.15); }
+  .eyebrow { font-family: "Geist Mono", monospace; font-size: 18px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--subtle); }
+  h1 { margin-top: 44px; font-size: 76px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 600; }
+  p.lead { margin-top: 20px; font-size: 26px; line-height: 1.4; color: var(--muted); max-width: 760px; }
+
+  .timeline {
+    margin-top: auto; border: 1px solid var(--border); background: rgb(17 17 19 / 0.9); border-radius: 14px;
+    padding: 22px 24px 18px; display: grid; grid-template-columns: 96px 1fr; row-gap: 12px; column-gap: 18px;
+  }
+  .lane-label { font-family: "Geist Mono", monospace; font-size: 17px; color: var(--muted); align-self: center; }
+  .lane { display: flex; gap: 4px; height: 26px; }
+  .lane span { border-radius: 4px; height: 100%; }
+  .d { background: var(--dongle); } .c { background: var(--compile); } .g { background: var(--debug); }
+  .r { background: var(--refactor); } .b { background: var(--burn); } .w { background: transparent; }
+  .url { position: absolute; right: 72px; top: 72px; font-family: "Geist Mono", monospace; font-size: 18px; color: var(--subtle); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <img src="../../public/42_Logo.svg" alt="" />
+      <span class="sep"></span>
+      <span class="eyebrow">Codexion · 42 Common Core</span>
+    </div>
+    <span class="url">codexion-visualizer.sacha-dev.me</span>
+
+    <h1>Codexion Visualizer</h1>
+    <p class="lead">Turn your scheduler's logs into a timeline. Spot burnouts, dongle conflicts and unfair scheduling in seconds.</p>
+
+    <div class="timeline" aria-hidden="true">
+      <span class="lane-label">Coder 1</span>
+      <div class="lane"><span class="d" style="width:2%"></span><span class="c" style="width:22%"></span><span class="g" style="width:12%"></span><span class="r" style="width:12%"></span><span class="w" style="width:3%"></span><span class="d" style="width:2%"></span><span class="c" style="width:22%"></span><span class="g" style="width:12%"></span></div>
+      <span class="lane-label">Coder 2</span>
+      <div class="lane"><span class="w" style="width:24%"></span><span class="d" style="width:2%"></span><span class="c" style="width:22%"></span><span class="g" style="width:12%"></span><span class="r" style="width:12%"></span><span class="w" style="width:4%"></span><span class="d" style="width:2%"></span><span class="c" style="width:18%"></span></div>
+      <span class="lane-label">Coder 3</span>
+      <div class="lane"><span class="w" style="width:50%"></span><span class="d" style="width:2%"></span><span class="c" style="width:22%"></span><span class="g" style="width:12%"></span><span class="w" style="width:6%"></span><span class="b" style="width:4%"></span></div>
+    </div>
+  </div>
+</body>
+</html>
