@@ -1,0 +1,43 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - Timeline or circle table
+        - Log validator (false positive or missed issue)
+        - Compare or reference simulation
+        - Live mode
+        - Sharing or export
+        - Edge Case Hub, login or profiles
+        - World or Community pages
+        - Setup or deployment (Docker, Vercel, Firebase)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: run
+    attributes:
+      label: Command and log
+      description: A Share Snapshot link, or the command and the part of the log that shows the problem.
+      render: text
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: macOS 15, Firefox 140
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console errors or screenshots
+      description: Browser console errors, `docker compose logs` output, or a screenshot.
