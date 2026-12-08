@@ -13,15 +13,14 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
-
 # production
+/dist
 /build
 
 # misc
 .DS_Store
+.venv/
+__pycache__/
 *.pem
 
 # debug
@@ -39,5 +38,4 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 .env*.local
