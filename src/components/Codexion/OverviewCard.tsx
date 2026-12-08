@@ -23,7 +23,6 @@ const dailyChartConfig = {
 interface OverviewCardProps {
   periodLabel: string;
   visits: number;
-  uniqueVisitors: number;
   growth: number | null;
   showGrowth: boolean;
   daily: DailyPoint[];
@@ -64,7 +63,7 @@ function MetricChart({ data }: { data: DailyPoint[] }) {
   );
 }
 
-export function OverviewCard({ periodLabel, visits, uniqueVisitors, growth, showGrowth, daily, deviceCategoryData }: OverviewCardProps) {
+export function OverviewCard({ periodLabel, visits, growth, showGrowth, daily, deviceCategoryData }: OverviewCardProps) {
   const totalDevices = deviceCategoryData.reduce((acc, curr) => acc + curr.value, 0);
   const formattedDevices = deviceCategoryData.map(d => ({
     ...d,
@@ -80,9 +79,6 @@ export function OverviewCard({ periodLabel, visits, uniqueVisitors, growth, show
             Visits in {periodLabel}
           </p>
           <p className="text-3xl leading-none font-bold text-white tracking-tight tabular-nums">{visits.toLocaleString()}</p>
-          {/* <p className="text-muted-foreground text-xs mt-2 tabular-nums">
-            {uniqueVisitors.toLocaleString()} unique visitors
-          </p> */}
         </motion.div>
       </CardHeader>
 

@@ -55,9 +55,6 @@ function countryName(code: string, fallback?: string) {
   }
 }
 
-const toggleItemClass =
-  "h-8 px-3 text-xs font-medium text-white/60 hover:text-white hover:bg-white/10 data-[state=on]:bg-white data-[state=on]:text-black cursor-pointer";
-
 export default function World() {
   const [params, setParams] = useSearchParams();
   const rangeParam = params.get("range");
@@ -501,7 +498,6 @@ export default function World() {
                   <OverviewCard
                     periodLabel={periodLabel}
                     visits={stats.visits}
-                    uniqueVisitors={stats.uniqueVisitors}
                     growth={stats.growth}
                     showGrowth={range !== "all"}
                     daily={stats.daily}
